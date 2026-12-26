@@ -593,10 +593,16 @@ a { color: inherit; text-decoration: none; }
   .value-strip__grid, .editorial-split, .split-card, .qv-grid, .footer__grid, .pdp-grid, .review-item, .review-form__grid, .checkout-grid { grid-template-columns: 1fr; }
   .editorial-split { gap: 28px; padding-bottom: 40px; }
   .brand-marquee__card { flex: 0 0 140px; }
-  .services__grid { grid-template-columns: repeat(2, 1fr); }
-  .service-card { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 16px 12px; }
-  .service-card:nth-child(2n) { border-right: none; }
-  .service-card:nth-child(n+3) { border-bottom: none; }
+  .services__grid {
+    display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+  }
+  .services__grid::-webkit-scrollbar { display: none; }
+  .service-card {
+    flex: 0 0 210px; scroll-snap-align: start;
+    border-right: 1px solid var(--border); border-bottom: none; padding: 16px 14px;
+  }
+  .service-card:last-child { border-right: none; }
   .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .product-carousel { grid-auto-columns: calc((100% - 14px) / 2.15); gap: 12px; }
   .carousel-arrow { display: none; }
