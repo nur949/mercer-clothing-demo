@@ -630,6 +630,23 @@ document.addEventListener("alpine:init", () => {
       this.bagOpen = true;
     },
 
+    buyNowQuickView() {
+      if (!this.qvProduct) return;
+      const colorObj = this.qvProduct.colors.find((c) => c.name === this.qvColor);
+      const item = {
+        id: this.qvProduct.id,
+        brand: this.qvProduct.brand,
+        title: this.qvProduct.title,
+        price: this.qvProduct.price,
+        image: (colorObj && colorObj.image) || this.qvProduct.image,
+        color: this.qvColor,
+        size: this.qvSize,
+        qty: 1
+      };
+      localStorage.setItem("nd_buynow", JSON.stringify(item));
+      window.location.href = "checkout.html?mode=buynow";
+    },
+
     addToBag(product, colorName, size) {
       const colorObj = product.colors.find((c) => c.name === colorName);
       const itemImage = (colorObj && colorObj.image) || product.image;
