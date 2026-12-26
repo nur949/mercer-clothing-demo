@@ -12,16 +12,19 @@
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
 </head>
 <body x-data="nordstromStore()" x-init="init()" @keydown.escape.window="closeModals()">
-  <!-- Top Black Promo Bar -->
+  <!-- Top Utility Bar -->
   <div class="promo-bar">
     <div class="container promo-bar__inner">
       <div class="promo-bar__left">
-        <span><strong>Free US Shipping &amp; Returns</strong> on all orders.</span>
-        <a href="index.html#services" class="promo-bar__link">See details</a>
+        <span><strong>COMPLIMENTARY US SHIPPING &amp; RETURNS</strong> &mdash; 28-DAY EASY EXCHANGES</span>
       </div>
       <div class="promo-bar__right">
-        <span class="us-badge">&#127482;&#127480; United States (USD)</span>
-        <a href="index.html#catalog">Back to Catalog</a>
+        <span class="us-badge" title="United States (USD)">
+          <svg width="16" height="11" viewBox="0 0 16 11" aria-hidden="true"><rect width="16" height="11" fill="#B22234"/><path d="M0 1.7h16M0 3.4h16M0 5.1h16M0 6.8h16M0 8.5h16M0 10.2h16" stroke="#fff" stroke-width=".85"/><rect width="7" height="6" fill="#3C3B6E"/></svg>
+          US (USD)
+        </span>
+        <span class="bar-sep" aria-hidden="true">|</span>
+        <a href="index.html#catalog">Catalog</a>
       </div>
     </div>
   </div>
