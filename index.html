@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
-  <script src="app.js?v=13" defer></script>
+  <link rel="stylesheet" href="styles.css?v=14" />
+  <script src="app.js?v=14" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
 </head>
 <body x-data="nordstromStore()" x-init="init()" @keydown.escape.window="closeModals()">
@@ -213,18 +213,18 @@
       </div>
     </section>
 
-    <!-- Main Catalog Section (Exact Nordstrom Card & Tab Layout) -->
+    <!-- Main Catalog Section (Single-Line Tab Carousel + Product Carousel) -->
     <section class="catalog container" id="catalog">
       <div class="catalog__top">
-        <h2 class="catalog__heading">Trending Women&rsquo;s Clothes</h2>
+        <h2 class="catalog__heading">Trending Now</h2>
         <div class="catalog__top-right">
           <select x-model="sort" class="sort-select" aria-label="Sort products">
-            <option value="featured">Sort by: Featured</option>
-            <option value="rating">Customer Rating</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
+            <option value="featured">Sort: Featured</option>
+            <option value="rating">Top Rated</option>
+            <option value="price-asc">Price: Low–High</option>
+            <option value="price-desc">Price: High–Low</option>
           </select>
-          <button type="button" class="view-all-link" @click="resetFilters()">View All</button>
+          <button type="button" class="view-all-link" @click="carouselView = !carouselView" x-text="carouselView ? 'View All' : 'Carousel'"></button>
         </div>
       </div>
 
@@ -261,10 +261,12 @@
         </template>
       </div>
 
-      <div class="product-grid" x-show="!loading">
-        <template x-if="filteredProducts.length === 0">
-          <p style="grid-column:1/-1;color:var(--ink-muted);padding:40px 0;">No clothing items match your selection. Try resetting filters.</p>
-        </template>
+      <div class="carousel-wrap" x-show="!loading">
+        <button type="button" class="carousel-arrow carousel-arrow--prev" x-show="carouselView && filteredProducts.length > 2" @click="scrollCatalogCarousel(-1)" aria-label="Previous products">&lsaquo;</button>
+        <div id="catalogCarousel" :class="carouselView ? 'product-carousel' : 'product-grid'">
+          <template x-if="filteredProducts.length === 0">
+            <p style="grid-column:1/-1;color:var(--ink-muted);padding:40px 0;">No clothing items match your selection. Try resetting filters.</p>
+          </template>
 
         <template x-for="p in filteredProducts" :key="p.id">
           <article class="product-card product-card--clickable" @click="goToProduct(p)">
@@ -325,6 +327,8 @@
             </div>
           </article>
         </template>
+        </div>
+        <button type="button" class="carousel-arrow carousel-arrow--next" x-show="carouselView && filteredProducts.length > 2" @click="scrollCatalogCarousel(1)" aria-label="Next products">&rsaquo;</button>
       </div>
     </section>
 
