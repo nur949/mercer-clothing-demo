@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MERCER &amp; CO. — Contemporary Women's &amp; Men's Clothing | New York</title>
+  <meta name="description" content="Shop women's clothes online: dresses, coats, knitwear, tops, blazers, and denim. Free US shipping & returns." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+  <script src="app.js?v=8" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
+</head>
+<body x-data="nordstromStore()" x-init="init()" @keydown.escape.window="closeModals()">
+  <!-- Top Black Promo Bar -->
+  <div class="promo-bar">
+    <div class="container promo-bar__inner">
+      <div class="promo-bar__left">
+        <span><strong>Free US Shipping &amp; Returns</strong> on all orders.</span>
+        <a href="#services" class="promo-bar__link">See details</a>
+      </div>
+      <div class="promo-bar__right">
+        <span class="us-badge" title="United States (USD)">&#127482;&#127480; United States (USD)</span>
+        <a href="#services">Style Help</a>
+        <a href="#footer">Help</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-main">
+      <div class="header-left">
+        <button class="icon-btn mobile-menu-btn" @click="mobileOpen = true" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <a href="#" class="brand-logo" aria-label="MERCER & CO. Home">
+          <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" />
+            <path d="M6.5 17V7l5.5 6.5L17.5 7v10" />
+          </svg>
+          <span class="brand-wordmark">MERCER &amp; CO.</span>
+        </a>
+      </div>
+
+      <!-- Search Bar -->
+      <form class="header-search-form" @submit.prevent="scrollToCatalog()" role="search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" />
+        </svg>
+        <input type="search" x-model.debounce.200ms="search" placeholder="Search women's clothes (e.g., Satin Dress, Blazer, Knitwear, Jeans)" autocomplete="off" />
+        <button type="button" class="search-clear-btn" x-show="search.trim().length > 0" x-cloak @click="search = ''" aria-label="Clear search">&times;</button>
+      </form>
+
+      <div class="header-actions">
+        <a href="signin.html" class="header-action-link" x-text="user ? 'Hi, ' + user.name : 'Sign In'">Sign In</a>
+        <button class="header-action-link hide-sm" @click="wishlistOpen = true">Wishlist (<span x-text="wishlist.length">0</span>)</button>
+        <button class="bag-btn" @click="bagOpen = true" aria-label="Shopping Bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M6 7h12l1 13H5L6 7z" />
+            <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+          </svg>
+          <span class="bag-btn__count" x-text="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Women's Clothing-Only Navigation -->
+    <nav class="dept-nav" aria-label="Women's Clothing Categories" @mouseleave="megaOpen = false">
+      <div class="container">
+        <ul class="dept-list">
+          <li class="dept-item" @mouseenter="activeMegaKey = 'sale'; megaOpen = true"><button class="dept-link dept-link--sale" @click="selectDepartment('sale')">Sale</button></li>
+          <li class="dept-item" @mouseenter="activeMegaKey = 'new'; megaOpen = true"><button class="dept-link" @click="selectDepartment('new')">New In</button></li>
+          <li class="dept-item" @mouseenter="activeMegaKey = 'all'; megaOpen = true"><button class="dept-link" @click="selectDepartment('women')">Women</button></li>
+          <li class="dept-item" @mouseenter="activeMegaKey = 'knitwear'; megaOpen = true"><button class="dept-link" @click="selectDepartment('men')">Men</button></li>
+          <li class="dept-item" @mouseenter="activeMegaKey = 'dresses'; megaOpen = true"><button class="dept-link" @click="selectDepartment('dresses')">Dresses</button></li>
+          <li class="dept-item" @mouseenter="activeMegaKey = 'coats'; megaOpen = true"><button class="dept-link" @click="selectDepartment('coats')">Coats &amp; Jackets</button></li>
+          <li class="dept-item" @mouseenter="activeMegaKey = 'tops'; megaOpen = true"><button class="dept-link" @click="selectDepartment('tops')">Tops</button></li>
+          <li class="dept-item" @mouseenter="activeMegaKey = 'knitwear'; megaOpen = true"><button class="dept-link" @click="selectDepartment('knitwear')">Knitwear</button></li>
+          <li class="dept-item" @mouseenter="activeMegaKey = 'trousers'; megaOpen = true"><button class="dept-link" @click="selectDepartment('trousers')">Trousers &amp; Jeans</button></li>
+          <li class="dept-item" @mouseenter="activeMegaKey = 'blazers'; megaOpen = true"><button class="dept-link" @click="selectDepartment('blazers')">Blazers</button></li>
+          <li class="dept-item" @mouseenter="megaOpen = false"><a class="dept-link" href="#brands">Brands</a></li>
+        </ul>
+      </div>
+
+      <!-- Dynamic Hover Mega Menu -->
+      <div class="mega-menu" :class="{ 'is-open': megaOpen }" :aria-hidden="!megaOpen">
+        <div class="container mega-menu__grid">
+          <template x-for="col in activeMega.cols" :key="col.title">
+            <div class="mega-col">
+              <p class="mega-col__title" x-text="col.title"></p>
+              <ul>
+                <template x-for="link in col.links" :key="link.label">
+                  <li><a href="#catalog" @click.prevent="selectDepartment(link.filter)" x-text="link.label"></a></li>
+                </template>
+              </ul>
+            </div>
+          </template>
+          <div class="mega-feature">
+            <img :src="activeMega.feature.img" :alt="activeMega.feature.title" />
+            <div class="mega-feature__caption">
+              <span x-text="activeMega.feature.tag"></span>
+              <strong x-text="activeMega.feature.title"></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" :class="{ 'is-open': mobileOpen }" :aria-hidden="!mobileOpen">
+    <div class="mobile-drawer__head">
+      <span class="brand-logo">ASOS</span>
+      <button class="icon-btn" @click="mobileOpen = false" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="mobile-drawer__links">
+      <li><button @click="selectDepartment('sale'); mobileOpen = false" class="dept-link--sale">Sale</button></li>
+      <li><button @click="selectDepartment('all'); mobileOpen = false">All Clothing</button></li>
+      <li><button @click="selectDepartment('new'); mobileOpen = false">New In</button></li>
+      <li><button @click="selectDepartment('dresses'); mobileOpen = false">Dresses</button></li>
+      <li><button @click="selectDepartment('coats'); mobileOpen = false">Coats &amp; Jackets</button></li>
+      <li><button @click="selectDepartment('tops'); mobileOpen = false">Tops</button></li>
+      <li><button @click="selectDepartment('knitwear'); mobileOpen = false">Knitwear</button></li>
+      <li><button @click="selectDepartment('trousers'); mobileOpen = false">Trousers &amp; Jeans</button></li>
+      <li><button @click="selectDepartment('blazers'); mobileOpen = false">Blazers</button></li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- Value Strip -->
+    <div class="value-strip">
+      <div class="container value-strip__grid">
+        <div><strong>Free US Shipping &amp; Returns</strong> <span>Easy 28-day returns.</span></div>
+        <div><strong>ASOS Premier Delivery</strong> <span>Unlimited next-day US delivery.</span></div>
+        <div><strong>850+ Curated Styles</strong> <span>Women's &amp; Men's clothing.</span></div>
+      </div>
+    </div>
+
+    <!-- Hero Campaign Banner -->
+    <section class="hero">
+      <div class="hero__media">
+        <img src="assets/asos-hero-women.jpg" alt="ASOS Women's Clothing New Season Campaign" />
+      </div>
+      <div class="hero__scrim"></div>
+      <div class="container hero__content">
+        <p class="eyebrow">New Season &middot; Women&rsquo;s Clothing</p>
+        <h1 class="hero__title">The New Season Edit</h1>
+        <p class="hero__subtitle">Tailored coats, satin dresses, and heavyweight knitwear from ASOS DESIGN, Topshop &amp; Mango.</p>
+        <div class="hero__cta">
+          <a href="#catalog" class="btn btn--primary" @click.prevent="selectDepartment('all')">Shop Clothing</a>
+          <a href="#catalog" class="btn btn--outline-light" @click.prevent="selectDepartment('dresses')">Shop Dresses</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Column Women's Clothing Category Strip -->
+    <section class="category-strip container">
+      <h2 class="strip-heading">Shop Women&rsquo;s Clothing</h2>
+      <div class="category-strip__grid">
+        <article class="cat-tile" @click="selectDepartment('dresses')">
+          <div class="cat-tile__img"><img src="assets/dresses-shoes.jpg" alt="Dresses" loading="lazy" /></div>
+          <h3>Dresses</h3>
+        </article>
+        <article class="cat-tile" @click="selectDepartment('coats')">
+          <div class="cat-tile__img"><img src="assets/asos-denim-jacket.jpg" alt="Coats & Jackets" loading="lazy" /></div>
+          <h3>Coats &amp; Jackets</h3>
+        </article>
+        <article class="cat-tile" @click="selectDepartment('tops')">
+          <div class="cat-tile__img"><img src="assets/asos-tops.jpg" alt="Tops" loading="lazy" /></div>
+          <h3>Tops</h3>
+        </article>
+        <article class="cat-tile" @click="selectDepartment('knitwear')">
+          <div class="cat-tile__img"><img src="assets/asos-knitwear.jpg" alt="Knitwear" loading="lazy" /></div>
+          <h3>Knitwear</h3>
+        </article>
+        <article class="cat-tile" @click="selectDepartment('blazers')">
+          <div class="cat-tile__img"><img src="assets/womens-tailoring.jpg" alt="Blazers" loading="lazy" /></div>
+          <h3>Blazers</h3>
+        </article>
+        <article class="cat-tile" @click="selectDepartment('trousers')">
+          <div class="cat-tile__img"><img src="assets/hero-editorial.jpg" alt="Trousers & Jeans" loading="lazy" /></div>
+          <h3>Trousers &amp; Jeans</h3>
+        </article>
+      </div>
+    </section>
+
+    <!-- Main Catalog Section (Exact Nordstrom Card & Tab Layout) -->
+    <section class="catalog container" id="catalog">
+      <div class="catalog__top">
+        <h2 class="catalog__heading">Trending Women&rsquo;s Clothes</h2>
+        <div class="catalog__top-right">
+          <select x-model="sort" class="sort-select" aria-label="Sort products">
+            <option value="featured">Sort by: Featured</option>
+            <option value="rating">Customer Rating</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+          <button type="button" class="view-all-link" @click="resetFilters()">View All</button>
+        </div>
+      </div>
+
+      <div class="underline-tabs" role="tablist" aria-label="Clothing filters">
+        <template x-for="tab in tabs" :key="tab.id">
+          <button
+            class="underline-tab"
+            :class="{ 'is-active': filter === tab.id && !savedOnly }"
+            @click="setFilter(tab.id)"
+            role="tab"
+            :aria-selected="filter === tab.id && !savedOnly"
+            x-text="tab.label">
+          </button>
+        </template>
+      </div>
+
+      <div class="active-filter-bar" x-show="search.trim() || savedOnly" x-cloak>
+        <span x-text="activeFilterText"></span>
+        <button @click="resetFilters()">Clear All</button>
+      </div>
+
+      <div class="active-filter-bar" x-show="fetchError" x-cloak>
+        <span x-text="fetchError"></span>
+        <button @click="loadProducts()">Retry</button>
+      </div>
+
+      <div class="product-grid" x-show="loading" x-cloak>
+        <template x-for="n in 5" :key="n">
+          <div class="skeleton-card">
+            <div class="skeleton-media"></div>
+            <div class="skeleton-line skeleton-line--sm"></div>
+            <div class="skeleton-line"></div>
+          </div>
+        </template>
+      </div>
+
+      <div class="product-grid" x-show="!loading">
+        <template x-if="filteredProducts.length === 0">
+          <p style="grid-column:1/-1;color:var(--ink-muted);padding:40px 0;">No clothing items match your selection. Try resetting filters.</p>
+        </template>
+
+        <template x-for="p in filteredProducts" :key="p.id">
+          <article class="product-card product-card--clickable" @click="goToProduct(p)">
+            <div class="product-card__media">
+              <img :src="getSelectedImage(p)" :alt="p.brand + ' ' + p.title" loading="lazy" />
+              <span class="media-pill">Popular</span>
+              <button
+                class="wishlist-btn"
+                :class="{ 'is-saved': isSaved(p.id) }"
+                @click.stop="toggleWishlist(p.id)"
+                :aria-label="'Save ' + p.title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+              </button>
+              <div class="product-quick-actions">
+                <button class="quick-action-btn" @click.stop="openQuickView(p)">Quick View</button>
+                <button class="quick-action-btn quick-action-btn--dark" @click.stop="quickAdd(p)">Add to Bag</button>
+              </div>
+            </div>
+
+            <div class="product-card__info">
+              <div class="swatches">
+                <template x-for="c in p.colors" :key="c.name">
+                  <button
+                    type="button"
+                    class="swatch-img-btn"
+                    :class="{ 'is-selected': getSelectedColor(p) === c.name }"
+                    @click.stop="selectColor(p, c.name)"
+                    :title="c.name"
+                    :aria-label="c.name">
+                    <img :src="c.image || p.image" :alt="c.name" loading="lazy" />
+                  </button>
+                </template>
+              </div>
+
+              <template x-if="p.badge">
+                <span class="card-tag" :class="{ 'card-tag--sale': p.oldPrice }" x-text="p.badge"></span>
+              </template>
+
+              <span class="product-card__brand" x-text="p.brand"></span>
+              <h3 class="product-card__title" x-text="p.title"></h3>
+
+              <div class="product-card__price">
+                <span :class="{ 'price-sale': p.oldPrice }" x-text="formatUSD(p.price)"></span>
+                <template x-if="p.oldPrice">
+                  <span class="price-discount" x-text="'(' + discountPct(p) + '% off)'"></span>
+                </template>
+                <template x-if="p.oldPrice">
+                  <span class="price-old" x-text="formatUSD(p.oldPrice)"></span>
+                </template>
+              </div>
+
+              <div class="product-card__rating">
+                <span x-html="renderStars(p.rating)"></span>
+                <span class="rating-count" x-text="'(' + p.reviews + ')'"></span>
+              </div>
+            </div>
+          </article>
+        </template>
+      </div>
+    </section>
+
+    <!-- Two-Column Clothing Editorial Split -->
+    <section class="editorial-split container">
+      <article class="split-card" @click="selectDepartment('knitwear')">
+        <img src="assets/asos-knitwear.jpg" alt="Chunky Knitwear and Wide-Leg Denim" loading="lazy" />
+        <div class="split-card__body">
+          <p class="eyebrow eyebrow--dark">ASOS DESIGN &amp; Weekday</p>
+          <h3>Cozy Knits &amp; Relaxed Denim</h3>
+          <p>Ribbed fisherman sweaters paired with high-waisted organic cotton wide-leg jeans.</p>
+          <span class="split-link">Shop Knitwear &amp; Denim &rarr;</span>
+        </div>
+      </article>
+      <article class="split-card" @click="selectDepartment('tops')">
+        <img src="assets/asos-tops.jpg" alt="Draped Satin Tops and Tailored Trousers" loading="lazy" />
+        <div class="split-card__body">
+          <p class="eyebrow eyebrow--dark">Mango &amp; Topshop</p>
+          <h3>Evening Tops &amp; Tailored Trousers</h3>
+          <p>Sculpted satin off-shoulder silhouettes and fluid double-pleat wide-leg trousers.</p>
+          <span class="split-link">Shop Tops &amp; Trousers &rarr;</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Top Clothing Brands -->
+    <section class="brands-section container" id="brands">
+      <h2 class="strip-heading">Top Clothing Brands</h2>
+      <div class="brands-grid">
+        <template x-for="b in topBrands" :key="b">
+          <button class="brand-pill" @click="searchBrand(b)" x-text="b"></button>
+        </template>
+      </div>
+    </section>
+
+    <!-- Services Strip (Flat Retail Utility Bar) -->
+    <section class="services container" id="services">
+      <div class="services__grid">
+        <div class="service-card">
+          <h3>Free US Shipping</h3>
+          <p>Complimentary standard shipping on qualifying US orders.</p>
+        </div>
+        <div class="service-card">
+          <h3>28-Day Easy Returns</h3>
+          <p>Hassle-free returns and instant size exchanges on all clothing.</p>
+        </div>
+        <div class="service-card">
+          <h3>ASOS Fit Assistant</h3>
+          <p>Find your true US size across ASOS DESIGN, Topshop &amp; Mango.</p>
+        </div>
+        <div class="service-card">
+          <h3>10% Student Discount</h3>
+          <p>Verified US students get 10% off full-price clothing all year.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer__grid">
+      <div class="footer__col">
+        <h4>Help &amp; Information</h4>
+        <ul>
+          <li><a href="#services">Help</a></li>
+          <li><a href="#services">Track Order</a></li>
+          <li><a href="#services">Delivery &amp; Returns</a></li>
+          <li><a href="#services">10% Student Discount</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>About ASOS Women</h4>
+        <ul>
+          <li><a href="#brands">Clothing Brands</a></li>
+          <li><a href="#services">Corporate Responsibility</a></li>
+          <li><a href="#services">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Clothing Edits</h4>
+        <ul>
+          <li><a href="#catalog" @click.prevent="selectDepartment('dresses')">Dresses</a></li>
+          <li><a href="#catalog" @click.prevent="selectDepartment('coats')">Coats &amp; Jackets</a></li>
+          <li><a href="#catalog" @click.prevent="selectDepartment('knitwear')">Knitwear</a></li>
+          <li><a href="#catalog" @click.prevent="selectDepartment('trousers')">Trousers &amp; Jeans</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Shopping From</h4>
+        <ul>
+          <li><a href="#services">United States ($ USD)</a></li>
+          <li><a href="#services">ASOS Premier US</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Get Style Updates</h4>
+        <p class="footer__news-copy">Sign up for new clothing drops, trend edits, and seasonal sale alerts.</p>
+        <form class="newsletter-form" @submit.prevent="submitNewsletter()">
+          <input type="email" x-model="newsletterEmail" placeholder="Email Address" required aria-label="Email address" />
+          <button type="submit">Sign Up</button>
+        </form>
+        <p class="form-feedback" x-text="newsletterMsg" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <div class="footer__legal">
+        <span>Privacy &amp; Cookies</span>
+        <span>Ts&amp;Cs</span>
+        <span>Accessibility</span>
+      </div>
+      <p>&copy;2026 MERCER &amp; CO. New York &mdash; Portfolio Showcase (GitHub Pages Ready)</p>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal (Alpine) -->
+  <div class="modal-backdrop" :class="{ 'is-open': qvProduct !== null }" :aria-hidden="qvProduct === null" @click.self="qvProduct = null" role="dialog" aria-modal="true">
+    <div class="modal-panel" x-show="qvProduct !== null" x-cloak>
+      <button class="modal-close" @click="qvProduct = null" aria-label="Close quick view">&times;</button>
+      <template x-if="qvProduct">
+        <div class="qv-grid">
+          <div class="qv-media"><img :src="(qvProduct.colors.find(c => c.name === qvColor) || {}).image || qvProduct.image" :alt="qvProduct.title" /></div>
+          <div class="qv-details">
+            <p class="qv-brand" x-text="qvProduct.brand"></p>
+            <h2 class="qv-title" x-text="qvProduct.title"></h2>
+            <p class="qv-rating" x-html="renderStars(qvProduct.rating) + ' (' + qvProduct.reviews + ' reviews)'"></p>
+            <p class="qv-price" x-text="formatUSD(qvProduct.price)"></p>
+            <p class="qv-desc" x-text="qvProduct.desc"></p>
+
+            <div class="qv-group">
+              <label>Color: <strong x-text="qvColor"></strong></label>
+              <div class="qv-swatches">
+                <template x-for="c in qvProduct.colors" :key="c.name">
+                  <button type="button" class="qv-swatch" :class="{ 'is-selected': qvColor === c.name }" @click="qvColor = c.name" :style="'background:' + c.hex" :aria-label="c.name"></button>
+                </template>
+              </div>
+            </div>
+
+            <div class="qv-group">
+              <label>Size</label>
+              <div class="qv-sizes">
+                <template x-for="s in qvProduct.sizes" :key="s">
+                  <button type="button" class="qv-size-btn" :class="{ 'is-selected': qvSize === s }" @click="qvSize = s" x-text="s"></button>
+                </template>
+              </div>
+            </div>
+
+            <div class="qv-actions">
+              <button class="btn btn--dark btn--full" @click="addFromQuickView()">Add to Bag</button>
+            </div>
+            <p class="qv-note">Free US Shipping &amp; 28-Day Returns</p>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Bag Drawer (Alpine) -->
+  <aside class="bag-drawer" :class="{ 'is-open': bagOpen }" :aria-hidden="!bagOpen" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div class="bag-drawer__head">
+      <h3>Shopping Bag (<span x-text="bagCount">0</span>)</h3>
+      <button class="icon-btn" @click="bagOpen = false" aria-label="Close shopping bag">&times;</button>
+    </div>
+    <div class="bag-drawer__shipping">
+      <p><strong>Free US Standard Shipping</strong> &amp; 28-Day Returns.</p>
+    </div>
+    <div class="bag-drawer__items">
+      <template x-if="bag.length === 0">
+        <div class="bag-empty">Your bag is empty.<br/>Explore ASOS Women's Clothing to begin.</div>
+      </template>
+      <template x-for="(item, idx) in bag" :key="item.id + '-' + item.color + '-' + item.size">
+        <div class="bag-item">
+          <img :src="item.image" :alt="item.title" />
+          <div class="bag-item__meta">
+            <div>
+              <p class="product-card__brand" x-text="item.brand"></p>
+              <p class="bag-item__title" x-text="item.title"></p>
+              <p class="bag-item__sub" x-text="item.color + ' · ' + item.size"></p>
+            </div>
+            <div class="bag-item__controls">
+              <div class="qty-box">
+                <button @click="updateQty(idx, -1)" aria-label="Decrease">&minus;</button>
+                <span x-text="item.qty"></span>
+                <button @click="updateQty(idx, 1)" aria-label="Increase">+</button>
+              </div>
+              <span x-text="formatUSD(item.price * item.qty)"></span>
+              <button class="bag-remove" @click="removeBagItem(idx)">Remove</button>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+    <div class="bag-drawer__foot">
+      <div class="bag-subtotal">
+        <span>Estimated Subtotal</span>
+        <strong x-text="formatUSD(bagSubtotal)">$0.00</strong>
+      </div>
+      <button class="btn btn--dark btn--full" @click="checkoutDemo()">Check Out (Demo)</button>
+      <p class="bag-demo-note" x-text="checkoutMsg" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Wishlist Drawer -->
+  <aside class="bag-drawer" :class="{ 'is-open': wishlistOpen }" :aria-hidden="!wishlistOpen" role="dialog" aria-modal="true" aria-label="Wishlist">
+    <div class="bag-drawer__head">
+      <h3>Wishlist (<span x-text="wishlist.length">0</span>)</h3>
+      <button class="icon-btn" @click="wishlistOpen = false" aria-label="Close wishlist">&times;</button>
+    </div>
+    <div class="bag-drawer__items">
+      <template x-if="wishlistProducts.length === 0">
+        <div class="bag-empty">Your wishlist is empty.<br/>Tap the heart on any item to save it here.</div>
+      </template>
+      <template x-for="wp in wishlistProducts" :key="wp.id">
+        <div class="bag-item">
+          <img :src="getSelectedImage(wp)" :alt="wp.title" />
+          <div class="bag-item__meta">
+            <div>
+              <p class="product-card__brand" x-text="wp.brand"></p>
+              <p class="bag-item__title" x-text="wp.title"></p>
+              <p class="bag-item__sub" x-text="formatUSD(wp.price)"></p>
+            </div>
+            <div class="bag-item__controls">
+              <button class="quick-action-btn quick-action-btn--dark" style="padding:5px 10px;" @click="moveWishlistToBag(wp)">Move to Bag</button>
+              <button class="bag-remove" @click="toggleWishlist(wp.id)">Remove</button>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </aside>
+
+  <div class="drawer-backdrop" :class="{ 'is-open': bagOpen || mobileOpen || wishlistOpen }" @click="bagOpen = false; mobileOpen = false; wishlistOpen = false"></div>
+  <div class="toast" :class="{ 'is-visible': toastMsg !== '' }" x-text="toastMsg" role="status" aria-live="polite"></div>
+
+  <!-- Floating Style Assistant -->
+  <div class="ai-widget">
+    <div class="ai-panel" x-show="chatOpen" x-cloak role="dialog" aria-label="Style Assistant">
+      <div class="ai-panel__head">
+        <div>
+          <strong>MERCER &amp; CO. Stylist</strong>
+          <span>Instant Outfit &amp; Fit Help</span>
+        </div>
+        <button class="icon-btn" @click="chatOpen = false" aria-label="Close assistant">&times;</button>
+      </div>
+      <div class="ai-panel__messages" id="chatScrollBox">
+        <template x-for="(m, i) in chatMessages" :key="i">
+          <div class="ai-msg" :class="m.role === 'user' ? 'ai-msg--user' : 'ai-msg--bot'">
+            <p x-text="m.text"></p>
+            <template x-if="m.items && m.items.length">
+              <div class="ai-recs">
+                <template x-for="item in m.items" :key="item.id">
+                  <a :href="'product.html?id=' + item.id" class="ai-rec-card">
+                    <img :src="getSelectedImage(item)" :alt="item.title" />
+                    <div>
+                      <strong x-text="item.brand"></strong>
+                      <span x-text="item.title"></span>
+                      <em x-text="formatUSD(item.price)"></em>
+                    </div>
+                  </a>
+                </template>
+              </div>
+            </template>
+          </div>
+        </template>
+      </div>
+      <div class="ai-chips">
+        <button type="button" @click="askAssistant('Dresses')">Dresses</button>
+        <button type="button" @click="askAssistant('Men clothing')">Men's Edit</button>
+        <button type="button" @click="askAssistant('Items on sale')">Sale</button>
+        <button type="button" @click="askAssistant('US Shipping')">Shipping</button>
+      </div>
+      <form class="ai-input-bar" @submit.prevent="askAssistant()">
+        <input type="text" x-model="chatInput" placeholder="Ask for coats, knitwear, sizing..." />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
+    <button type="button" class="ai-fab" @click="chatOpen = !chatOpen" aria-label="Open Style Assistant">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+      <span>Stylist</span>
+    </button>
+  </div>
+</body>
+</html>
