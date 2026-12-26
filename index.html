@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=16" />
-  <script src="app.js?v=16" defer></script>
+  <link rel="stylesheet" href="styles.css?v=17" />
+  <script src="app.js?v=17" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
 </head>
 <body x-data="nordstromStore()" x-init="init()" @keydown.escape.window="closeModals()">
@@ -354,13 +354,18 @@
       </article>
     </section>
 
-    <!-- Top Clothing Brands -->
+    <!-- Top Clothing Brands (Auto-Scrolling Right-to-Left Image Carousel) -->
     <section class="brands-section container" id="brands">
       <h2 class="strip-heading">Top Clothing Brands</h2>
-      <div class="brands-grid">
-        <template x-for="b in topBrands" :key="b">
-          <button class="brand-pill" @click="searchBrand(b)" x-text="b"></button>
-        </template>
+      <div class="brand-marquee">
+        <div class="brand-marquee__track">
+          <template x-for="b in [...topBrands, ...topBrands]" :key="b.name + '-' + Math.random()">
+            <button type="button" class="brand-marquee__card" @click="searchBrand(b.name)">
+              <img :src="b.img" :alt="b.name" loading="lazy" />
+              <span x-text="b.name"></span>
+            </button>
+          </template>
+        </div>
       </div>
     </section>
 
