@@ -36,6 +36,7 @@ document.addEventListener("alpine:init", () => {
     orderPlaced: false,
     orderNumber: "",
     confirmedTotal: 0,
+    promoHidden: sessionStorage.getItem("nd_promo_hidden") === "1",
     chatOpen: false,
     chatInput: "",
     chatMessages: [
@@ -726,6 +727,11 @@ document.addEventListener("alpine:init", () => {
       setTimeout(() => {
         window.location.href = "index.html";
       }, 600);
+    },
+
+    dismissPromo() {
+      this.promoHidden = true;
+      sessionStorage.setItem("nd_promo_hidden", "1");
     },
 
     signOut() {
