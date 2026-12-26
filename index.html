@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
-  <script src="app.js?v=11" defer></script>
+  <link rel="stylesheet" href="styles.css?v=12" />
+  <script src="app.js?v=12" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
 </head>
 <body x-data="nordstromStore()" x-init="init()" @keydown.escape.window="closeModals()">
@@ -48,15 +48,50 @@
         </a>
       </div>
 
-      <!-- Search Bar -->
-      <form class="header-search-form" @submit.prevent="scrollToCatalog()" role="search">
-        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <circle cx="11" cy="11" r="7" />
-          <line x1="16.5" y1="16.5" x2="21" y2="21" />
-        </svg>
-        <input type="search" x-model.debounce.200ms="search" placeholder="Search coats, dresses, knitwear..." autocomplete="off" />
-        <button type="button" class="search-clear-btn" x-show="search.trim().length > 0" x-cloak @click="search = ''" aria-label="Clear search">&times;</button>
-      </form>
+      <!-- Live AJAX Search Bar + Results Dropdown -->
+      <div class="header-search-wrap" @click.outside="searchDropdownOpen = false">
+        <form class="header-search-form" @submit.prevent="scrollToCatalog()" role="search">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="16.5" y1="16.5" x2="21" y2="21" />
+          </svg>
+          <input
+            type="search"
+            x-model="search"
+            @input.debounce.250ms="onSearchInput()"
+            @focus="if (search.trim()) searchDropdownOpen = true"
+            placeholder="Search coats, dresses, knitwear..."
+            autocomplete="off" />
+          <span class="search-spinner" x-show="searchLoading" x-cloak>Searching...</span>
+          <button type="button" class="search-clear-btn" x-show="search.trim().length > 0 && !searchLoading" x-cloak @click="clearSearch()" aria-label="Clear search">&times;</button>
+        </form>
+
+        <div class="search-dropdown" x-show="searchDropdownOpen" x-cloak>
+          <template x-if="searchLoading">
+            <p class="search-dropdown__status">Searching catalog...</p>
+          </template>
+          <template x-if="!searchLoading && searchResults.length === 0">
+            <p class="search-dropdown__status" x-text="'No products found for \"' + search + '\"'"></p>
+          </template>
+          <template x-if="!searchLoading && searchResults.length > 0">
+            <div>
+              <template x-for="item in searchResults" :key="item.id">
+                <a :href="'product.html?id=' + item.id" class="search-dropdown__item">
+                  <img :src="getSelectedImage(item)" :alt="item.title" />
+                  <div>
+                    <strong x-text="item.brand"></strong>
+                    <span x-text="item.title"></span>
+                  </div>
+                  <em x-text="formatUSD(item.price)"></em>
+                </a>
+              </template>
+              <button type="button" class="search-dropdown__all" @click="scrollToCatalog()">
+                View all results in catalog &rarr;
+              </button>
+            </div>
+          </template>
+        </div>
+      </div>
 
       <div class="header-actions">
         <a href="signin.html" class="header-action-link" x-text="user ? 'Hi, ' + user.name : 'Sign In'">Sign In</a>
