@@ -6,6 +6,9 @@ document.addEventListener("alpine:init", () => {
     filter: "all",
     sort: "featured",
     search: "",
+    searchLoading: false,
+    searchDropdownOpen: false,
+    searchResults: [],
     savedOnly: false,
     wishlist: JSON.parse(localStorage.getItem("nd_wishlist") || "[]"),
     bag: JSON.parse(localStorage.getItem("nd_bag") || "[]"),
@@ -560,7 +563,42 @@ document.addEventListener("alpine:init", () => {
     },
 
     scrollToCatalog() {
+      this.searchDropdownOpen = false;
       document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
+    },
+
+    async onSearchInput() {
+      const q = this.search.trim().toLowerCase();
+      if (!q) {
+        this.searchResults = [];
+        this.searchDropdownOpen = false;
+        return;
+      }
+      this.searchLoading = true;
+      this.searchDropdownOpen = true;
+      try {
+        const res = await fetch(`data/products.json?q=${encodeURIComponent(q)}`, {
+          headers: { Accept: "application/json" }
+        });
+        if (res.ok) {
+          const data = await res.json();
+          this.products = data;
+          this.searchResults = data.filter((p) => {
+            const hay = `${p.brand} ${p.title} ${p.desc} ${p.category} ${p.tags.join(" ")}`.toLowerCase();
+            return hay.includes(q);
+          }).slice(0, 5);
+        }
+      } catch (_) {
+        this.searchResults = this.filteredProducts.slice(0, 5);
+      } finally {
+        this.searchLoading = false;
+      }
+    },
+
+    clearSearch() {
+      this.search = "";
+      this.searchResults = [];
+      this.searchDropdownOpen = false;
     },
 
     toggleWishlist(id) {
