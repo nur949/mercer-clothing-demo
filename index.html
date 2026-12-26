@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
-  <script src="app.js?v=9" defer></script>
+  <link rel="stylesheet" href="styles.css?v=10" />
+  <script src="app.js?v=10" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
 </head>
 <body x-data="nordstromStore()" x-init="init()" @keydown.escape.window="closeModals()">
@@ -54,7 +54,7 @@
           <circle cx="11" cy="11" r="7" />
           <line x1="16.5" y1="16.5" x2="21" y2="21" />
         </svg>
-        <input type="search" x-model.debounce.200ms="search" placeholder="Search women's clothes (e.g., Satin Dress, Blazer, Knitwear, Jeans)" autocomplete="off" />
+        <input type="search" x-model.debounce.200ms="search" placeholder="Search coats, dresses, knitwear..." autocomplete="off" />
         <button type="button" class="search-clear-btn" x-show="search.trim().length > 0" x-cloak @click="search = ''" aria-label="Clear search">&times;</button>
       </form>
 
@@ -134,28 +134,29 @@
   </div>
 
   <main>
-    <!-- Value Strip -->
+    <!-- Value Strip (Desktop Only — Clean 1-line bar) -->
     <div class="value-strip">
       <div class="container value-strip__grid">
-        <div><strong>Free US Shipping &amp; Returns</strong> <span>Easy 28-day returns.</span></div>
-        <div><strong>ASOS Premier Delivery</strong> <span>Unlimited next-day US delivery.</span></div>
-        <div><strong>850+ Curated Styles</strong> <span>Women's &amp; Men's clothing.</span></div>
+        <div><strong>Free US Shipping &amp; Returns</strong> <span>28-day easy returns.</span></div>
+        <div><strong>MERCER &amp; CO. Express</strong> <span>Next-day US delivery available.</span></div>
+        <div><strong>Curated New York Edit</strong> <span>Women's &amp; Men's clothing.</span></div>
       </div>
     </div>
 
-    <!-- Hero Campaign Banner -->
-    <section class="hero">
-      <div class="hero__media">
-        <img src="assets/asos-hero-women.jpg" alt="ASOS Women's Clothing New Season Campaign" />
-      </div>
-      <div class="hero__scrim"></div>
-      <div class="container hero__content">
-        <p class="eyebrow">New Season &middot; Women&rsquo;s Clothing</p>
-        <h1 class="hero__title">The New Season Edit</h1>
-        <p class="hero__subtitle">Tailored coats, satin dresses, and heavyweight knitwear from ASOS DESIGN, Topshop &amp; Mango.</p>
-        <div class="hero__cta">
-          <a href="#catalog" class="btn btn--primary" @click.prevent="selectDepartment('all')">Shop Clothing</a>
-          <a href="#catalog" class="btn btn--outline-light" @click.prevent="selectDepartment('dresses')">Shop Dresses</a>
+    <!-- Corporate 50/50 Split Hero (Zero text over models) -->
+    <section class="hero-split">
+      <div class="container hero-split__inner">
+        <div class="hero-split__copy">
+          <p class="hero-split__eyebrow">Autumn / Winter &middot; New York</p>
+          <h1 class="hero-split__title">The New Season Edit</h1>
+          <p class="hero-split__sub">Architectural wool coats, bias-cut satin dresses, and heavyweight knitwear curated for modern wardrobes.</p>
+          <div class="hero-split__cta">
+            <a href="#catalog" class="btn btn--dark" @click.prevent="selectDepartment('women')">Shop Women</a>
+            <a href="#catalog" class="btn btn--outline-dark" @click.prevent="selectDepartment('men')">Shop Men</a>
+          </div>
+        </div>
+        <div class="hero-split__media">
+          <img src="assets/asos-hero-women.jpg" alt="MERCER & CO. New Season Collection" />
         </div>
       </div>
     </section>
