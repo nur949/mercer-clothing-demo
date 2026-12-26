@@ -12,6 +12,16 @@ document.addEventListener("alpine:init", () => {
     searchResults: [],
     savedOnly: false,
     activeNavIndex: 2,
+    heroSlide: 0,
+    heroPaused: false,
+    heroTimer: null,
+    heroSlides: [
+      { img: "assets/asos-hero-women.jpg", alt: "MERCER & CO. New Season Edit", cta1: { label: "Shop Women", filter: "women" }, cta2: { label: "Shop Men", filter: "men" } },
+      { img: "assets/hero-editorial.jpg", alt: "Tailored Wool Coats", cta1: { label: "Shop Coats", filter: "coats" }, cta2: { label: "New In", filter: "new" } },
+      { img: "assets/dresses-shoes.jpg", alt: "Evening Satin Dresses", cta1: { label: "Shop Dresses", filter: "dresses" }, cta2: { label: "Shop Sale", filter: "sale" } },
+      { img: "assets/mens-overshirt.jpg", alt: "Men's Outerwear & Tailoring", cta1: { label: "Shop Men", filter: "men" }, cta2: { label: "Shop Knitwear", filter: "knitwear" } },
+      { img: "assets/asos-knitwear.jpg", alt: "Chunky Knitwear & Denim", cta1: { label: "Shop Knitwear", filter: "knitwear" }, cta2: { label: "Shop Jeans", filter: "trousers" } }
+    ],
     wishlist: JSON.parse(localStorage.getItem("nd_wishlist") || "[]"),
     bag: JSON.parse(localStorage.getItem("nd_bag") || "[]"),
     user: JSON.parse(localStorage.getItem("nd_user") || "null"),
@@ -169,6 +179,22 @@ document.addEventListener("alpine:init", () => {
       await this.loadProducts();
       this.initProductPage();
       this.initCheckoutPage();
+      this.startHeroAutoplay();
+    },
+
+    startHeroAutoplay() {
+      clearInterval(this.heroTimer);
+      this.heroTimer = setInterval(() => {
+        if (!this.heroPaused) this.nextHeroSlide();
+      }, 4500);
+    },
+
+    nextHeroSlide() {
+      this.heroSlide = (this.heroSlide + 1) % this.heroSlides.length;
+    },
+
+    prevHeroSlide() {
+      this.heroSlide = (this.heroSlide - 1 + this.heroSlides.length) % this.heroSlides.length;
     },
 
     initCheckoutPage() {
