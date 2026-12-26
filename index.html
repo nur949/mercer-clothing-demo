@@ -56,7 +56,7 @@
             <line x1="16.5" y1="16.5" x2="21" y2="21" />
           </svg>
           <input
-            type="search"
+            type="text"
             x-model="search"
             @input.debounce.250ms="onSearchInput()"
             @focus="if (search.trim()) searchDropdownOpen = true"
@@ -71,7 +71,7 @@
             <p class="search-dropdown__status">Searching catalog...</p>
           </template>
           <template x-if="!searchLoading && searchResults.length === 0">
-            <p class="search-dropdown__status" x-text="'No products found for \"' + search + '\"'"></p>
+            <p class="search-dropdown__status" x-text="'No products found for ' + search"></p>
           </template>
           <template x-if="!searchLoading && searchResults.length > 0">
             <div>
