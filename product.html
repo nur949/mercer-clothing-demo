@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — MERCER &amp; CO.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+  <script src="app.js?v=8" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
+</head>
+<body x-data="nordstromStore()" x-init="init()" @keydown.escape.window="closeModals()">
+  <!-- Top Black Promo Bar -->
+  <div class="promo-bar">
+    <div class="container promo-bar__inner">
+      <div class="promo-bar__left">
+        <span><strong>Free US Shipping &amp; Returns</strong> on all orders.</span>
+        <a href="index.html#services" class="promo-bar__link">See details</a>
+      </div>
+      <div class="promo-bar__right">
+        <span class="us-badge">&#127482;&#127480; United States (USD)</span>
+        <a href="index.html#catalog">Back to Catalog</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header">
+    <div class="container header-main">
+      <div class="header-left">
+        <a href="index.html" class="brand-logo" aria-label="MERCER & CO. Home">
+          <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" />
+            <path d="M6.5 17V7l5.5 6.5L17.5 7v10" />
+          </svg>
+          <span class="brand-wordmark">MERCER &amp; CO.</span>
+        </a>
+      </div>
+      <div class="pdp-header-nav">
+        <a href="index.html#catalog">&larr; Continue Shopping</a>
+      </div>
+      <div class="header-actions">
+        <a href="signin.html" class="header-action-link" x-text="user ? 'Hi, ' + user.name : 'Sign In'">Sign In</a>
+        <button class="header-action-link hide-sm" @click="wishlistOpen = true">Wishlist (<span x-text="wishlist.length">0</span>)</button>
+        <button class="bag-btn" @click="bagOpen = true" aria-label="Shopping Bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M6 7h12l1 13H5L6 7z" />
+            <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+          </svg>
+          <span class="bag-btn__count" x-text="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pdp-page">
+    <!-- Loading State -->
+    <div class="pdp-loading" x-show="loading" x-cloak>
+      <p>Loading product details...</p>
+    </div>
+
+    <!-- Error State -->
+    <div class="active-filter-bar" x-show="fetchError" x-cloak>
+      <span x-text="fetchError"></span>
+      <a href="index.html">Return Home</a>
+    </div>
+
+    <!-- Product Details Layout -->
+    <template x-if="!loading && product">
+      <div>
+        <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="index.html#catalog">Women's Clothing</a>
+          <span>/</span>
+          <span x-text="product.brand"></span>
+        </nav>
+
+        <div class="pdp-grid">
+          <!-- Left Gallery -->
+          <div class="pdp-gallery">
+            <div class="pdp-main-img">
+              <img :src="getSelectedImage(product)" :alt="product.brand + ' ' + product.title" />
+              <span class="media-pill">Popular</span>
+            </div>
+            <div class="pdp-thumbs">
+              <template x-for="c in product.colors" :key="c.name">
+                <button
+                  type="button"
+                  class="pdp-thumb-btn"
+                  :class="{ 'is-selected': getSelectedColor(product) === c.name }"
+                  @click="selectColor(product, c.name)"
+                  :title="c.name">
+                  <img :src="c.image || product.image" :alt="c.name" />
+                </button>
+              </template>
+            </div>
+          </div>
+
+          <!-- Right Purchase Column -->
+          <div class="pdp-info">
+            <div class="pdp-info__top">
+              <a href="index.html#brands" class="pdp-brand" x-text="product.brand"></a>
+            </div>
+
+            <h1 class="pdp-title" x-text="product.title"></h1>
+
+            <div class="product-card__rating">
+              <span x-html="renderStars(product.rating)"></span>
+              <span class="rating-count" x-text="product.rating + ' (' + product.reviews + ' reviews)'"></span>
+            </div>
+
+            <div class="pdp-price">
+              <span :class="{ 'price-sale': product.oldPrice }" x-text="formatUSD(product.price)"></span>
+              <template x-if="product.oldPrice">
+                <span class="price-discount" x-text="'(' + discountPct(product) + '% off)'"></span>
+              </template>
+              <template x-if="product.oldPrice">
+                <span class="price-old" x-text="'Was: ' + formatUSD(product.oldPrice)"></span>
+              </template>
+            </div>
+
+            <p class="pdp-desc" x-text="product.desc"></p>
+
+            <!-- Color Variation Image Swatches -->
+            <div class="qv-group">
+              <label>Color: <strong x-text="getSelectedColor(product)"></strong></label>
+              <div class="pdp-color-thumbs">
+                <template x-for="c in product.colors" :key="c.name">
+                  <button
+                    type="button"
+                    class="pdp-color-thumb"
+                    :class="{ 'is-selected': getSelectedColor(product) === c.name }"
+                    @click="selectColor(product, c.name)"
+                    :title="c.name"
+                    :aria-label="c.name">
+                    <img :src="c.image || product.image" :alt="c.name" />
+                  </button>
+                </template>
+              </div>
+            </div>
+
+            <!-- Size Selector -->
+            <div class="qv-group">
+              <label>Select Size: <strong x-text="selectedSize"></strong></label>
+              <div class="qv-sizes">
+                <template x-for="s in product.sizes" :key="s">
+                  <button
+                    type="button"
+                    class="qv-size-btn"
+                    :class="{ 'is-selected': selectedSize === s }"
+                    @click="selectedSize = s"
+                    x-text="s">
+                  </button>
+                </template>
+              </div>
+            </div>
+
+            <!-- CTA Buttons: Add to Bag, Buy Now & Add to Wishlist -->
+            <div class="pdp-cta-stack">
+              <div class="pdp-cta">
+                <button class="btn btn--dark pdp-add-btn" @click="addCurrentProduct()">Add to Bag</button>
+                <button class="btn pdp-buy-btn" @click="buyNowCurrentProduct()">Buy Now</button>
+              </div>
+              <button
+                class="btn pdp-wish-full"
+                :class="{ 'is-saved': isSaved(product.id) }"
+                @click="toggleWishlist(product.id)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                <span x-text="isSaved(product.id) ? 'Saved in Wishlist' : 'Add to Wishlist'"></span>
+              </button>
+            </div>
+
+            <p class="pdp-ship-box">
+              <strong>Free US Shipping &amp; 28-Day Returns.</strong> Dispatched within 24 hours.
+            </p>
+
+            <!-- Production Accordion Details -->
+            <div class="pdp-accordions">
+              <div class="pdp-acc-item">
+                <button class="pdp-acc-trigger" @click="activeAccordion = activeAccordion === 'details' ? '' : 'details'">
+                  <span>Product Details &amp; Fit</span>
+                  <span x-text="activeAccordion === 'details' ? '−' : '+'"></span>
+                </button>
+                <div class="pdp-acc-body" x-show="activeAccordion === 'details'">
+                  <p x-text="product.desc"></p>
+                  <ul class="pdp-spec-list">
+                    <template x-for="hl in productSpecs.highlights" :key="hl">
+                      <li x-text="hl"></li>
+                    </template>
+                    <li x-text="productSpecs.model"></li>
+                    <li x-text="productSpecs.fit"></li>
+                    <li x-text="'Product Code: ' + product.id.toUpperCase()"></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="pdp-acc-item">
+                <button class="pdp-acc-trigger" @click="activeAccordion = activeAccordion === 'fabric' ? '' : 'fabric'">
+                  <span>Fabric, Composition &amp; Care</span>
+                  <span x-text="activeAccordion === 'fabric' ? '−' : '+'"></span>
+                </button>
+                <div class="pdp-acc-body" x-show="activeAccordion === 'fabric'">
+                  <p><strong>Composition:</strong> <span x-text="productSpecs.composition"></span></p>
+                  <p style="margin-top:6px;"><strong>Care:</strong> <span x-text="productSpecs.care"></span></p>
+                </div>
+              </div>
+
+              <div class="pdp-acc-item">
+                <button class="pdp-acc-trigger" @click="activeAccordion = activeAccordion === 'sizeguide' ? '' : 'sizeguide'">
+                  <span>US Size Guide</span>
+                  <span x-text="activeAccordion === 'sizeguide' ? '−' : '+'"></span>
+                </button>
+                <div class="pdp-acc-body" x-show="activeAccordion === 'sizeguide'">
+                  <table class="size-table">
+                    <thead><tr><th>Size</th><th>US</th><th>Bust (in)</th><th>Waist (in)</th><th>Hip (in)</th></tr></thead>
+                    <tbody>
+                      <tr><td>XS</td><td>0–2</td><td>31.5–32.5</td><td>24.5–25.5</td><td>34.5–35.5</td></tr>
+                      <tr><td>S</td><td>4–6</td><td>33.5–34.5</td><td>26.5–27.5</td><td>36.5–37.5</td></tr>
+                      <tr><td>M</td><td>8–10</td><td>35.5–37</td><td>28.5–30</td><td>38.5–40</td></tr>
+                      <tr><td>L</td><td>12–14</td><td>38.5–40.5</td><td>31.5–33.5</td><td>41.5–43.5</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="pdp-acc-item">
+                <button class="pdp-acc-trigger" @click="activeAccordion = activeAccordion === 'shipping' ? '' : 'shipping'">
+                  <span>Shipping &amp; 28-Day Returns</span>
+                  <span x-text="activeAccordion === 'shipping' ? '−' : '+'"></span>
+                </button>
+                <div class="pdp-acc-body" x-show="activeAccordion === 'shipping'">
+                  <p>Free standard US shipping (3–5 business days). Express next-day delivery available at checkout. Free 28-day returns with prepaid US label.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Reviews Section -->
+        <section class="pdp-reviews" id="reviews">
+          <div class="reviews-header">
+            <div>
+              <h2 class="catalog__heading">Customer Reviews</h2>
+              <div class="reviews-summary">
+                <span class="reviews-score" x-text="product.rating"></span>
+                <div>
+                  <div class="product-card__rating" style="margin:0;">
+                    <span x-html="renderStars(product.rating)"></span>
+                    <span class="rating-count" x-text="product.reviews + ' Verified Reviews'"></span>
+                  </div>
+                  <p class="reviews-fit-note">Fit Consensus: <strong>True to Size (89%)</strong></p>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn--dark" @click="reviewFormOpen = !reviewFormOpen" x-text="reviewFormOpen ? 'Cancel' : 'Write a Review'"></button>
+          </div>
+
+          <!-- Write a Review Form -->
+          <form class="review-form" x-show="reviewFormOpen" x-cloak @submit.prevent="submitReview()">
+            <div class="review-form__grid">
+              <div class="rf-field">
+                <label>Your Name</label>
+                <input type="text" x-model="newReview.author" placeholder="e.g., Emily K." required />
+              </div>
+              <div class="rf-field">
+                <label>Rating</label>
+                <select x-model="newReview.rating">
+                  <option value="5">5 Stars — Love it</option>
+                  <option value="4">4 Stars — Great</option>
+                  <option value="3">3 Stars — Good</option>
+                  <option value="2">2 Stars — Fair</option>
+                  <option value="1">1 Star — Poor</option>
+                </select>
+              </div>
+              <div class="rf-field">
+                <label>How did it fit?</label>
+                <select x-model="newReview.fit">
+                  <option value="Runs Small">Runs Small</option>
+                  <option value="True to Size">True to Size</option>
+                  <option value="Runs Slightly Large">Runs Slightly Large</option>
+                </select>
+              </div>
+              <div class="rf-field">
+                <label>Review Headline</label>
+                <input type="text" x-model="newReview.title" placeholder="Summarize your fit & fabric impression" />
+              </div>
+            </div>
+            <div class="rf-field" style="margin-top:12px;">
+              <label>Your Review</label>
+              <textarea x-model="newReview.body" rows="3" placeholder="Share details on quality, sizing, and styling..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn--dark" style="margin-top:12px;">Submit Review</button>
+          </form>
+
+          <!-- Filter Tabs -->
+          <div class="underline-tabs" style="margin-top:20px;">
+            <button class="underline-tab" :class="{ 'is-active': reviewFilter === 'all' }" @click="reviewFilter = 'all'">All Reviews</button>
+            <button class="underline-tab" :class="{ 'is-active': reviewFilter === '5' }" @click="reviewFilter = '5'">5 Stars</button>
+            <button class="underline-tab" :class="{ 'is-active': reviewFilter === '4' }" @click="reviewFilter = '4'">4 Stars &amp; Under</button>
+          </div>
+
+          <!-- Review List -->
+          <div class="reviews-list">
+            <template x-for="rev in currentReviews" :key="rev.id">
+              <article class="review-item">
+                <div class="review-item__meta">
+                  <div class="product-card__rating" style="margin:0;">
+                    <span x-html="renderStars(rev.rating)"></span>
+                  </div>
+                  <strong class="review-item__author" x-text="rev.author"></strong>
+                  <span class="review-item__loc" x-text="rev.location + ' · Verified Buyer'"></span>
+                  <span class="review-item__date" x-text="rev.date"></span>
+                </div>
+                <div class="review-item__content">
+                  <h3 x-text="rev.title"></h3>
+                  <p class="review-item__tags" x-text="'Purchased: ' + rev.color + ' · Size ' + rev.size + ' · Fit: ' + rev.fit"></p>
+                  <p class="review-item__body" x-text="rev.body"></p>
+                  <button type="button" class="helpful-btn" @click="markHelpful(rev)">
+                    Helpful (<span x-text="rev.helpful"></span>)
+                  </button>
+                </div>
+              </article>
+            </template>
+          </div>
+        </section>
+
+        <!-- Related Clothing -->
+        <section class="pdp-related">
+          <h2 class="catalog__heading" style="margin-bottom:18px;">You Might Also Like</h2>
+          <div class="product-grid">
+            <template x-for="rp in relatedProducts" :key="rp.id">
+              <article class="product-card product-card--clickable" @click="goToProduct(rp)">
+                <div class="product-card__media">
+                  <img :src="rp.image" :alt="rp.brand + ' ' + rp.title" loading="lazy" />
+                  <span class="media-pill">Popular</span>
+                </div>
+                <div class="product-card__info">
+                  <span class="product-card__brand" x-text="rp.brand"></span>
+                  <h3 class="product-card__title" x-text="rp.title"></h3>
+                  <div class="product-card__price">
+                    <span :class="{ 'price-sale': rp.oldPrice }" x-text="formatUSD(rp.price)"></span>
+                  </div>
+                  <div class="product-card__rating">
+                    <span x-html="renderStars(rp.rating)"></span>
+                    <span class="rating-count" x-text="'(' + rp.reviews + ')'"></span>
+                  </div>
+                </div>
+              </article>
+            </template>
+          </div>
+        </section>
+      </div>
+    </template>
+  </main>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <aside class="bag-drawer" :class="{ 'is-open': bagOpen }" :aria-hidden="!bagOpen" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div class="bag-drawer__head">
+      <h3>Shopping Bag (<span x-text="bagCount">0</span>)</h3>
+      <button class="icon-btn" @click="bagOpen = false" aria-label="Close shopping bag">&times;</button>
+    </div>
+    <div class="bag-drawer__shipping">
+      <p><strong>Free US Standard Shipping</strong> &amp; 28-Day Returns.</p>
+    </div>
+    <div class="bag-drawer__items">
+      <template x-if="bag.length === 0">
+        <div class="bag-empty">Your bag is empty.</div>
+      </template>
+      <template x-for="(item, idx) in bag" :key="item.id + '-' + item.color + '-' + item.size">
+        <div class="bag-item">
+          <img :src="item.image" :alt="item.title" />
+          <div class="bag-item__meta">
+            <div>
+              <p class="product-card__brand" x-text="item.brand"></p>
+              <p class="bag-item__title" x-text="item.title"></p>
+              <p class="bag-item__sub" x-text="item.color + ' · ' + item.size"></p>
+            </div>
+            <div class="bag-item__controls">
+              <div class="qty-box">
+                <button @click="updateQty(idx, -1)" aria-label="Decrease">&minus;</button>
+                <span x-text="item.qty"></span>
+                <button @click="updateQty(idx, 1)" aria-label="Increase">+</button>
+              </div>
+              <span x-text="formatUSD(item.price * item.qty)"></span>
+              <button class="bag-remove" @click="removeBagItem(idx)">Remove</button>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+    <div class="bag-drawer__foot">
+      <div class="bag-subtotal">
+        <span>Estimated Subtotal</span>
+        <strong x-text="formatUSD(bagSubtotal)">$0.00</strong>
+      </div>
+      <button class="btn btn--dark btn--full" @click="checkoutDemo()">Check Out (Demo)</button>
+      <p class="bag-demo-note" x-text="checkoutMsg" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Wishlist Drawer -->
+  <aside class="bag-drawer" :class="{ 'is-open': wishlistOpen }" :aria-hidden="!wishlistOpen" role="dialog" aria-modal="true" aria-label="Wishlist">
+    <div class="bag-drawer__head">
+      <h3>Wishlist (<span x-text="wishlist.length">0</span>)</h3>
+      <button class="icon-btn" @click="wishlistOpen = false" aria-label="Close wishlist">&times;</button>
+    </div>
+    <div class="bag-drawer__items">
+      <template x-if="wishlistProducts.length === 0">
+        <div class="bag-empty">Your wishlist is empty.<br/>Tap the heart or "Add to Wishlist" to save items.</div>
+      </template>
+      <template x-for="wp in wishlistProducts" :key="wp.id">
+        <div class="bag-item">
+          <img :src="getSelectedImage(wp)" :alt="wp.title" />
+          <div class="bag-item__meta">
+            <div>
+              <p class="product-card__brand" x-text="wp.brand"></p>
+              <p class="bag-item__title" x-text="wp.title"></p>
+              <p class="bag-item__sub" x-text="formatUSD(wp.price)"></p>
+            </div>
+            <div class="bag-item__controls">
+              <button class="quick-action-btn quick-action-btn--dark" style="padding:5px 10px;" @click="moveWishlistToBag(wp)">Move to Bag</button>
+              <button class="bag-remove" @click="toggleWishlist(wp.id)">Remove</button>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </aside>
+
+  <div class="drawer-backdrop" :class="{ 'is-open': bagOpen || wishlistOpen }" @click="bagOpen = false; wishlistOpen = false"></div>
+  <div class="toast" :class="{ 'is-visible': toastMsg !== '' }" x-text="toastMsg" role="status" aria-live="polite"></div>
+
+  <!-- Floating Style Assistant -->
+  <div class="ai-widget">
+    <div class="ai-panel" x-show="chatOpen" x-cloak role="dialog" aria-label="Style Assistant">
+      <div class="ai-panel__head">
+        <div>
+          <strong>MERCER &amp; CO. Stylist</strong>
+          <span>Instant Outfit &amp; Fit Help</span>
+        </div>
+        <button class="icon-btn" @click="chatOpen = false" aria-label="Close assistant">&times;</button>
+      </div>
+      <div class="ai-panel__messages" id="chatScrollBox">
+        <template x-for="(m, i) in chatMessages" :key="i">
+          <div class="ai-msg" :class="m.role === 'user' ? 'ai-msg--user' : 'ai-msg--bot'">
+            <p x-text="m.text"></p>
+            <template x-if="m.items && m.items.length">
+              <div class="ai-recs">
+                <template x-for="item in m.items" :key="item.id">
+                  <a :href="'product.html?id=' + item.id" class="ai-rec-card">
+                    <img :src="getSelectedImage(item)" :alt="item.title" />
+                    <div>
+                      <strong x-text="item.brand"></strong>
+                      <span x-text="item.title"></span>
+                      <em x-text="formatUSD(item.price)"></em>
+                    </div>
+                  </a>
+                </template>
+              </div>
+            </template>
+          </div>
+        </template>
+      </div>
+      <div class="ai-chips">
+        <button type="button" @click="askAssistant('Dresses')">Dresses</button>
+        <button type="button" @click="askAssistant('Men clothing')">Men's Edit</button>
+        <button type="button" @click="askAssistant('Items on sale')">Sale</button>
+        <button type="button" @click="askAssistant('US Sizing')">Sizing</button>
+      </div>
+      <form class="ai-input-bar" @submit.prevent="askAssistant()">
+        <input type="text" x-model="chatInput" placeholder="Ask for coats, knitwear, sizing..." />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
+    <button type="button" class="ai-fab" @click="chatOpen = !chatOpen" aria-label="Open Style Assistant">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+      <span>Stylist</span>
+    </button>
+  </div>
+</body>
+</html>
