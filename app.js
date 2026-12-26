@@ -153,14 +153,14 @@ document.addEventListener("alpine:init", () => {
     ],
 
     topBrands: [
-      "ASOS DESIGN",
-      "Topshop",
-      "& Other Stories",
-      "Mango",
-      "Weekday",
-      "Pull&Bear",
-      "Stradivarius",
-      "ASOS EDITION"
+      { name: "ASOS DESIGN", img: "assets/hero-editorial.jpg" },
+      { name: "Topshop", img: "assets/womens-tailoring.jpg" },
+      { name: "& Other Stories", img: "assets/dresses-shoes.jpg" },
+      { name: "Mango", img: "assets/asos-tops.jpg" },
+      { name: "Weekday", img: "assets/asos-knitwear.jpg" },
+      { name: "Pull&Bear", img: "assets/asos-denim-jacket.jpg" },
+      { name: "Brunello Cucinelli", img: "assets/mens-cashmere.jpg" },
+      { name: "Reiss", img: "assets/mens-polo.jpg" }
     ],
 
     async init() {
