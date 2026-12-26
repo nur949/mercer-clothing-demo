@@ -11,6 +11,7 @@ document.addEventListener("alpine:init", () => {
     searchDropdownOpen: false,
     searchResults: [],
     savedOnly: false,
+    activeNavIndex: 2,
     wishlist: JSON.parse(localStorage.getItem("nd_wishlist") || "[]"),
     bag: JSON.parse(localStorage.getItem("nd_bag") || "[]"),
     user: JSON.parse(localStorage.getItem("nd_user") || "null"),
