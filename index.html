@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
-  <script src="app.js?v=12" defer></script>
+  <link rel="stylesheet" href="styles.css?v=13" />
+  <script src="app.js?v=13" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
 </head>
 <body x-data="nordstromStore()" x-init="init()" @keydown.escape.window="closeModals()">
@@ -455,9 +455,11 @@
 
             <div class="qv-group">
               <label>Color: <strong x-text="qvColor"></strong></label>
-              <div class="qv-swatches">
+              <div class="pdp-color-thumbs">
                 <template x-for="c in qvProduct.colors" :key="c.name">
-                  <button type="button" class="qv-swatch" :class="{ 'is-selected': qvColor === c.name }" @click="qvColor = c.name" :style="'background:' + c.hex" :aria-label="c.name"></button>
+                  <button type="button" class="pdp-color-thumb" :class="{ 'is-selected': qvColor === c.name }" @click="qvColor = c.name" :title="c.name" :aria-label="c.name">
+                    <img :src="c.image || qvProduct.image" :alt="c.name" />
+                  </button>
                 </template>
               </div>
             </div>
@@ -471,10 +473,25 @@
               </div>
             </div>
 
-            <div class="qv-actions">
-              <button class="btn btn--dark btn--full" @click="addFromQuickView()">Add to Bag</button>
+            <div class="pdp-cta-stack">
+              <div class="pdp-cta">
+                <button class="btn btn--dark pdp-add-btn" @click="addFromQuickView()">Add to Bag</button>
+                <button class="btn pdp-buy-btn" @click="buyNowQuickView()">Buy Now</button>
+              </div>
+              <button
+                class="btn pdp-wish-full"
+                :class="{ 'is-saved': isSaved(qvProduct.id) }"
+                @click="toggleWishlist(qvProduct.id)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                <span x-text="isSaved(qvProduct.id) ? 'Saved in Wishlist' : 'Add to Wishlist'"></span>
+              </button>
             </div>
-            <p class="qv-note">Free US Shipping &amp; 28-Day Returns</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+              <p class="qv-note">Free US Shipping &amp; 28-Day Returns</p>
+              <a :href="'product.html?id=' + qvProduct.id + '&color=' + encodeURIComponent(qvColor)" class="view-all-link">Full Details &rarr;</a>
+            </div>
           </div>
         </div>
       </template>
