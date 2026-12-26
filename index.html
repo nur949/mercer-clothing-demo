@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=26" />
-  <script src="app.js?v=26" defer></script>
+  <link rel="stylesheet" href="styles.css?v=27" />
+  <script src="app.js?v=27" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
 </head>
 <body x-data="nordstromStore()" x-init="init()" @keydown.escape.window="closeModals()">
@@ -174,12 +174,33 @@
   </div>
 
   <main>
-    <!-- Flat Full-Bleed Hero Image with Shop Women / Shop Men -->
-    <section class="hero-flat">
-      <img src="assets/asos-hero-women.jpg" alt="MERCER & CO. New Season Collection" />
-      <div class="hero-flat__cta">
-        <a href="#catalog" class="btn btn--dark" @click.prevent="selectDepartment('women')">Shop Women</a>
-        <a href="#catalog" class="btn btn--dark" @click.prevent="selectDepartment('men')">Shop Men</a>
+    <!-- 5-Banner Flat Hero Slider -->
+    <section class="hero-flat" @mouseenter="heroPaused = true" @mouseleave="heroPaused = false" aria-label="Featured Collections">
+      <div class="hero-track" :style="'transform: translateX(-' + (heroSlide * 100) + '%)'">
+        <template x-for="(slide, idx) in heroSlides" :key="idx">
+          <div class="hero-slide">
+            <img :src="slide.img" :alt="slide.alt" />
+            <div class="hero-flat__cta">
+              <a href="#catalog" class="btn btn--dark" @click.prevent="selectDepartment(slide.cta1.filter)" x-text="slide.cta1.label"></a>
+              <a href="#catalog" class="btn btn--dark" @click.prevent="selectDepartment(slide.cta2.filter)" x-text="slide.cta2.label"></a>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <button type="button" class="hero-arrow hero-arrow--prev" @click="prevHeroSlide()" aria-label="Previous banner">&lsaquo;</button>
+      <button type="button" class="hero-arrow hero-arrow--next" @click="nextHeroSlide()" aria-label="Next banner">&rsaquo;</button>
+
+      <div class="hero-dots" role="tablist" aria-label="Banner slides">
+        <template x-for="(slide, idx) in heroSlides" :key="idx">
+          <button
+            type="button"
+            class="hero-dot"
+            :class="{ 'is-active': heroSlide === idx }"
+            @click="heroSlide = idx"
+            :aria-label="'Slide ' + (idx + 1)">
+          </button>
+        </template>
       </div>
     </section>
 
