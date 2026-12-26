@@ -24,13 +24,14 @@ a { color: inherit; text-decoration: none; }
 
 .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
 
-/* Top Black Promo Bar */
-.promo-bar { background: #000000; color: #ffffff; font-size: 12px; padding: 7px 0; }
+/* Top Utility Bar */
+.promo-bar { background: #111111; color: #f4f4f5; font-size: 11px; letter-spacing: 0.06em; padding: 8px 0; }
 .promo-bar__inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .promo-bar__left { display: flex; align-items: center; gap: 8px; }
-.promo-bar__link { text-decoration: underline; color: #d4d4d8; }
-.promo-bar__right { display: flex; align-items: center; gap: 16px; color: #e4e4e7; }
-.promo-bar__right a:hover { text-decoration: underline; }
+.promo-bar__right { display: flex; align-items: center; gap: 12px; color: #d4d4d8; }
+.promo-bar__right a:hover { color: #ffffff; text-decoration: underline; }
+.us-badge { display: inline-flex; align-items: center; gap: 6px; color: #ffffff; font-weight: 500; }
+.bar-sep { color: #52525b; }
 
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 40; background: #ffffff; border-bottom: 1px solid var(--border); }
