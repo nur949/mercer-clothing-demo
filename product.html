@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
-  <script src="app.js?v=8" defer></script>
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <script src="app.js?v=9" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
 </head>
 <body x-data="nordstromStore()" x-init="init()" @keydown.escape.window="closeModals()">
@@ -478,12 +478,22 @@
       </form>
     </div>
 
-    <button type="button" class="ai-fab" @click="chatOpen = !chatOpen" aria-label="Open Style Assistant">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <button type="button" class="ai-fab" @click="chatOpen = !chatOpen" aria-label="Open Style Concierge" title="Style Concierge">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
       </svg>
-      <span>Stylist</span>
     </button>
   </div>
+
+  <footer class="site-footer">
+    <div class="container footer__bottom" style="padding-top:0;">
+      <div class="footer__legal">
+        <span>Privacy &amp; Cookies</span>
+        <span>Ts&amp;Cs</span>
+        <span>28-Day US Returns</span>
+      </div>
+      <p>&copy;2026 MERCER &amp; CO. New York &middot; Developed by <strong>Nur</strong></p>
+    </div>
+  </footer>
 </body>
 </html>
