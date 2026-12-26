@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — MERCER &amp; CO.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+  <script src="app.js?v=8" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
+</head>
+<body x-data="nordstromStore()" x-init="init()">
+  <!-- Top Black Promo Bar -->
+  <div class="promo-bar">
+    <div class="container promo-bar__inner">
+      <div class="promo-bar__left">
+        <span><strong>Free US Shipping &amp; Returns</strong> on all orders.</span>
+      </div>
+      <div class="promo-bar__right">
+        <span class="us-badge">&#127482;&#127480; United States (USD)</span>
+        <a href="index.html">Back to Store</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-main">
+      <div class="header-left">
+        <a href="index.html" class="brand-logo" aria-label="MERCER & CO. Home">
+          <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" />
+            <path d="M6.5 17V7l5.5 6.5L17.5 7v10" />
+          </svg>
+          <span class="brand-wordmark">MERCER &amp; CO.</span>
+        </a>
+      </div>
+      <div class="pdp-header-nav">
+        <a href="index.html">&larr; Back to Shopping</a>
+      </div>
+      <div class="header-actions">
+        <a href="index.html#catalog" class="header-action-link">Catalog</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container auth-page">
+    <!-- Signed-In Account View -->
+    <template x-if="user">
+      <div class="auth-card">
+        <p class="auth-eyebrow">MERCER &amp; CO. Account</p>
+        <h1 class="auth-title" x-text="'Welcome back, ' + user.name"></h1>
+        <p class="auth-sub" x-text="'Signed in as ' + user.email"></p>
+        <div class="auth-summary">
+          <div><span>Saved Wishlist Items</span><strong x-text="wishlist.length">0</strong></div>
+          <div><span>Items in Bag</span><strong x-text="bagCount">0</strong></div>
+        </div>
+        <div class="auth-actions-stack">
+          <a href="index.html" class="btn btn--dark btn--full">Continue Shopping</a>
+          <button type="button" class="btn pdp-buy-btn btn--full" @click="signOut()">Sign Out</button>
+        </div>
+      </div>
+    </template>
+
+    <!-- Sign In / Create Account Form -->
+    <template x-if="!user">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab" :class="{ 'is-active': authMode === 'signin' }" @click="authMode = 'signin'; authError = ''">Sign In</button>
+          <button type="button" class="auth-tab" :class="{ 'is-active': authMode === 'register' }" @click="authMode = 'register'; authError = ''">Create Account</button>
+        </div>
+
+        <h1 class="auth-title" x-text="authMode === 'signin' ? 'Sign in to your account' : 'Create a MERCER & CO. account'"></h1>
+        <p class="auth-sub" x-text="authMode === 'signin' ? 'Access your saved wishlist, bag, and US order history.' : 'Save favorites, track US deliveries, and enjoy 28-day easy returns.'"></p>
+
+        <p class="auth-error" x-show="authError" x-text="authError" x-cloak></p>
+
+        <form class="auth-form" @submit.prevent="submitAuth()">
+          <div class="rf-field" x-show="authMode === 'register'" x-cloak>
+            <label for="authName">Full Name</label>
+            <input id="authName" type="text" x-model="authForm.name" placeholder="e.g., Claire Davis" :required="authMode === 'register'" />
+          </div>
+
+          <div class="rf-field">
+            <label for="authEmail">Email Address</label>
+            <input id="authEmail" type="email" x-model="authForm.email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="rf-field">
+            <label for="authPass">Password</label>
+            <div class="auth-pass-wrap">
+              <input id="authPass" :type="showPassword ? 'text' : 'password'" x-model="authForm.password" placeholder="Minimum 6 characters" minlength="6" required />
+              <button type="button" class="auth-toggle-pass" @click="showPassword = !showPassword" x-text="showPassword ? 'Hide' : 'Show'"></button>
+            </div>
+          </div>
+
+          <div class="auth-row" x-show="authMode === 'signin'">
+            <label class="auth-check">
+              <input type="checkbox" x-model="authForm.remember" />
+              <span>Keep me signed in</span>
+            </label>
+            <button type="button" class="auth-forgot" @click="notify('Demo: Password reset link sent if account exists.')">Forgot password?</button>
+          </div>
+
+          <button type="submit" class="btn btn--dark btn--full" x-text="authMode === 'signin' ? 'Sign In' : 'Create Account'"></button>
+        </form>
+      </div>
+    </template>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__bottom" style="padding-top:0;">
+      <div class="footer__legal">
+        <span>Privacy &amp; Cookies</span>
+        <span>Ts&amp;Cs</span>
+        <span>Accessibility</span>
+      </div>
+      <p>&copy;2026 MERCER &amp; CO. New York &mdash; Portfolio Showcase</p>
+    </div>
+  </footer>
+
+  <div class="toast" :class="{ 'is-visible': toastMsg !== '' }" x-text="toastMsg" role="status" aria-live="polite"></div>
+</body>
+</html>
