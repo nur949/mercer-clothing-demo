@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=10" />
-  <script src="app.js?v=10" defer></script>
+  <link rel="stylesheet" href="styles.css?v=11" />
+  <script src="app.js?v=11" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
 </head>
 <body x-data="nordstromStore()" x-init="init()" @keydown.escape.window="closeModals()">
@@ -134,21 +134,12 @@
   </div>
 
   <main>
-    <!-- Corporate 50/50 Split Hero (Zero text over models) -->
-    <section class="hero-split">
-      <div class="container hero-split__inner">
-        <div class="hero-split__copy">
-          <p class="hero-split__eyebrow">Autumn / Winter &middot; New York</p>
-          <h1 class="hero-split__title">The New Season Edit</h1>
-          <p class="hero-split__sub">Architectural wool coats, bias-cut satin dresses, and heavyweight knitwear curated for modern wardrobes.</p>
-          <div class="hero-split__cta">
-            <a href="#catalog" class="btn btn--dark" @click.prevent="selectDepartment('women')">Shop Women</a>
-            <a href="#catalog" class="btn btn--outline-dark" @click.prevent="selectDepartment('men')">Shop Men</a>
-          </div>
-        </div>
-        <div class="hero-split__media">
-          <img src="assets/asos-hero-women.jpg" alt="MERCER & CO. New Season Collection" />
-        </div>
+    <!-- Flat Full-Bleed Hero Image with Shop Women / Shop Men -->
+    <section class="hero-flat">
+      <img src="assets/asos-hero-women.jpg" alt="MERCER & CO. New Season Collection" />
+      <div class="hero-flat__cta">
+        <a href="#catalog" class="btn btn--dark" @click.prevent="selectDepartment('women')">Shop Women</a>
+        <a href="#catalog" class="btn btn--dark" @click.prevent="selectDepartment('men')">Shop Men</a>
       </div>
     </section>
 
