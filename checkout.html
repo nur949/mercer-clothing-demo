@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — MERCER &amp; CO.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+  <script src="app.js?v=8" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
+</head>
+<body x-data="nordstromStore()" x-init="init()">
+  <!-- Top Promo Bar -->
+  <div class="promo-bar">
+    <div class="container promo-bar__inner">
+      <div class="promo-bar__left">
+        <span><strong>Secure US Checkout</strong> &mdash; Free Standard Shipping &amp; 28-Day Returns.</span>
+      </div>
+      <div class="promo-bar__right">
+        <span class="us-badge">&#127482;&#127480; United States (USD)</span>
+        <a href="index.html">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-main">
+      <div class="header-left">
+        <a href="index.html" class="brand-logo" aria-label="MERCER & CO. Home">
+          <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" />
+            <path d="M6.5 17V7l5.5 6.5L17.5 7v10" />
+          </svg>
+          <span class="brand-wordmark">MERCER &amp; CO.</span>
+        </a>
+      </div>
+      <div class="pdp-header-nav">
+        <a href="index.html#catalog">&larr; Back to Store</a>
+      </div>
+      <div class="header-actions">
+        <a href="signin.html" class="header-action-link" x-text="user ? 'Hi, ' + user.name : 'Sign In'">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container checkout-page">
+    <!-- Order Confirmation State -->
+    <template x-if="orderPlaced">
+      <div class="order-confirm">
+        <p class="auth-eyebrow">Order Confirmed</p>
+        <h1 class="auth-title" x-text="'Thank you, ' + checkoutForm.fullName"></h1>
+        <p class="auth-sub">Order <strong x-text="orderNumber"></strong> has been placed (Portfolio Demo &mdash; no real charge).</p>
+        <div class="order-confirm__box">
+          <div><span>Shipping To</span><strong x-text="checkoutForm.address + ', ' + checkoutForm.city + ', ' + checkoutForm.state + ' ' + checkoutForm.zip"></strong></div>
+          <div><span>Delivery</span><strong x-text="checkoutForm.shippingMethod === 'express' ? 'Express Next-Day (1–2 days)' : 'Free US Standard (3–5 days)'"></strong></div>
+          <div><span>Payment</span><strong x-text="checkoutForm.paymentMethod === 'cod' ? 'Cash on Delivery (COD)' : 'Credit / Debit Card (Demo)'"></strong></div>
+          <div><span x-text="checkoutForm.paymentMethod === 'cod' ? 'Amount Due on Delivery' : 'Total Paid'"></span><strong x-text="formatUSD(confirmedTotal)"></strong></div>
+        </div>
+        <a href="index.html" class="btn btn--dark">Return to Storefront</a>
+      </div>
+    </template>
+
+    <!-- Empty State -->
+    <template x-if="!orderPlaced && checkoutItems.length === 0">
+      <div class="order-confirm">
+        <h1 class="auth-title">Your checkout bag is empty</h1>
+        <p class="auth-sub">Select an item from our catalog to proceed with checkout.</p>
+        <a href="index.html#catalog" class="btn btn--dark">Shop Clothing</a>
+      </div>
+    </template>
+
+    <!-- Direct Checkout Form + Order Summary -->
+    <template x-if="!orderPlaced && checkoutItems.length > 0">
+      <div class="checkout-grid">
+        <form class="checkout-form" @submit.prevent="placeOrder()">
+          <h1 class="checkout-heading">Checkout</h1>
+
+          <section class="checkout-section">
+            <h2>1. Contact &amp; US Shipping Address</h2>
+            <div class="review-form__grid">
+              <div class="rf-field">
+                <label for="coName">Full Name</label>
+                <input id="coName" type="text" x-model="checkoutForm.fullName" placeholder="Claire Davis" required />
+              </div>
+              <div class="rf-field">
+                <label for="coEmail">Email Address</label>
+                <input id="coEmail" type="email" x-model="checkoutForm.email" placeholder="claire@example.com" required />
+              </div>
+              <div class="rf-field" style="grid-column: 1 / -1;">
+                <label for="coAddr">Street Address</label>
+                <input id="coAddr" type="text" x-model="checkoutForm.address" placeholder="142 Mercer Street, Apt 4B" required />
+              </div>
+              <div class="rf-field">
+                <label for="coCity">City</label>
+                <input id="coCity" type="text" x-model="checkoutForm.city" placeholder="New York" required />
+              </div>
+              <div class="rf-field">
+                <label for="coState">State</label>
+                <select id="coState" x-model="checkoutForm.state" required>
+                  <option value="NY">New York (NY)</option>
+                  <option value="CA">California (CA)</option>
+                  <option value="WA">Washington (WA)</option>
+                  <option value="TX">Texas (TX)</option>
+                  <option value="IL">Illinois (IL)</option>
+                  <option value="FL">Florida (FL)</option>
+                </select>
+              </div>
+              <div class="rf-field">
+                <label for="coZip">ZIP Code</label>
+                <input id="coZip" type="text" x-model="checkoutForm.zip" placeholder="10012" required />
+              </div>
+              <div class="rf-field">
+                <label for="coPhone">Phone Number</label>
+                <input id="coPhone" type="tel" x-model="checkoutForm.phone" placeholder="(212) 555-0194" required />
+              </div>
+            </div>
+          </section>
+
+          <section class="checkout-section">
+            <h2>2. Delivery Method</h2>
+            <div class="ship-options">
+              <label class="ship-option" :class="{ 'is-selected': checkoutForm.shippingMethod === 'standard' }">
+                <input type="radio" name="shipMethod" value="standard" x-model="checkoutForm.shippingMethod" />
+                <div>
+                  <strong>Free US Standard Shipping</strong>
+                  <span>3–5 business days</span>
+                </div>
+                <strong>$0.00</strong>
+              </label>
+              <label class="ship-option" :class="{ 'is-selected': checkoutForm.shippingMethod === 'express' }">
+                <input type="radio" name="shipMethod" value="express" x-model="checkoutForm.shippingMethod" />
+                <div>
+                  <strong>Express Next-Day Air</strong>
+                  <span>1–2 business days</span>
+                </div>
+                <strong>$18.00</strong>
+              </label>
+            </div>
+          </section>
+
+          <section class="checkout-section">
+            <h2>3. Payment Method</h2>
+            <div class="ship-options" style="margin-bottom:14px;">
+              <label class="ship-option" :class="{ 'is-selected': checkoutForm.paymentMethod === 'cod' }">
+                <input type="radio" name="payMethod" value="cod" x-model="checkoutForm.paymentMethod" />
+                <div>
+                  <strong>Cash on Delivery (COD)</strong>
+                  <span>Pay with cash upon US delivery</span>
+                </div>
+                <strong>$0.00 fee</strong>
+              </label>
+              <label class="ship-option" :class="{ 'is-selected': checkoutForm.paymentMethod === 'card' }">
+                <input type="radio" name="payMethod" value="card" x-model="checkoutForm.paymentMethod" />
+                <div>
+                  <strong>Credit / Debit Card (Demo)</strong>
+                  <span>Visa, Mastercard, Amex</span>
+                </div>
+                <span>Demo</span>
+              </label>
+            </div>
+
+            <div class="review-form__grid" x-show="checkoutForm.paymentMethod === 'card'" x-cloak>
+              <div class="rf-field" style="grid-column: 1 / -1;">
+                <label for="coCard">Card Number</label>
+                <input id="coCard" type="text" x-model="checkoutForm.cardNumber" placeholder="4242 •••• •••• 4242" :required="checkoutForm.paymentMethod === 'card'" />
+              </div>
+              <div class="rf-field">
+                <label for="coExp">Expiration (MM/YY)</label>
+                <input id="coExp" type="text" x-model="checkoutForm.cardExp" placeholder="09/28" :required="checkoutForm.paymentMethod === 'card'" />
+              </div>
+              <div class="rf-field">
+                <label for="coCvc">Security Code (CVC)</label>
+                <input id="coCvc" type="text" x-model="checkoutForm.cardCvc" placeholder="123" :required="checkoutForm.paymentMethod === 'card'" />
+              </div>
+            </div>
+          </section>
+
+          <button type="submit" class="btn btn--dark btn--full" style="height:50px;font-size:13px;">
+            Place Order &mdash; <span x-text="formatUSD(checkoutTotal)" style="margin-left:6px;"></span>
+          </button>
+        </form>
+
+        <!-- Right Order Summary -->
+        <aside class="checkout-summary">
+          <h2>Order Summary (<span x-text="checkoutItems.reduce((s,i) => s + i.qty, 0)"></span>)</h2>
+          <div class="checkout-items">
+            <template x-for="item in checkoutItems" :key="item.id + '-' + item.color + '-' + item.size">
+              <div class="checkout-item">
+                <img :src="item.image" :alt="item.title" />
+                <div>
+                  <p class="product-card__brand" x-text="item.brand"></p>
+                  <p class="bag-item__title" x-text="item.title"></p>
+                  <p class="bag-item__sub" x-text="item.color + ' · Size ' + item.size + ' · Qty ' + item.qty"></p>
+                </div>
+                <strong x-text="formatUSD(item.price * item.qty)"></strong>
+              </div>
+            </template>
+          </div>
+          <div class="checkout-totals">
+            <div><span>Subtotal</span><span x-text="formatUSD(checkoutSubtotal)"></span></div>
+            <div><span>Shipping</span><span x-text="checkoutShipping === 0 ? 'FREE' : formatUSD(checkoutShipping)"></span></div>
+            <div><span>Estimated US Tax</span><span x-text="formatUSD(checkoutTax)"></span></div>
+            <div class="checkout-totals__grand"><span>Total</span><strong x-text="formatUSD(checkoutTotal)"></strong></div>
+          </div>
+        </aside>
+      </div>
+    </template>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__bottom" style="padding-top:0;">
+      <div class="footer__legal">
+        <span>Privacy &amp; Cookies</span>
+        <span>Ts&amp;Cs</span>
+        <span>28-Day US Returns</span>
+      </div>
+      <p>&copy;2026 MERCER &amp; CO. New York &mdash; Portfolio Showcase</p>
+    </div>
+  </footer>
+</body>
+</html>
