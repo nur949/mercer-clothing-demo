@@ -5,6 +5,7 @@ document.addEventListener("alpine:init", () => {
     fetchError: "",
     filter: "all",
     sort: "featured",
+    carouselView: true,
     search: "",
     searchLoading: false,
     searchDropdownOpen: false,
@@ -562,6 +563,12 @@ document.addEventListener("alpine:init", () => {
       this.setFilter("all");
     },
 
+    scrollCatalogCarousel(dir) {
+      const el = document.getElementById("catalogCarousel");
+      if (!el) return;
+      const step = Math.max(el.clientWidth * 0.8, 280);
+      el.scrollBy({ left: dir * step, behavior: "smooth" });
+    },
     scrollToCatalog() {
       this.searchDropdownOpen = false;
       document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
