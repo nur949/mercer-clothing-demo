@@ -280,16 +280,21 @@ a { color: inherit; text-decoration: none; }
 /* Editorial Split — Clean Borderless Retail Photography */
 .editorial-split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-bottom: 56px; }
 .split-card { cursor: pointer; background: #ffffff; display: flex; flex-direction: column; }
-.split-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: center 20%; background: var(--surface); }
+.split-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: center 6%; background: var(--surface); }
 .split-card__body { padding: 16px 0 0; display: grid; gap: 4px; }
 .split-card__body h3 { font-family: var(--font-sans); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; color: #111111; }
 .split-card__body p { font-size: 13px; color: var(--ink-muted); }
 .split-link { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: underline; margin-top: 6px; }
 
-/* Brands — Flat Typographic Strip */
+/* Brands — Uniform Corporate Grid */
 .brands-section { padding-bottom: 52px; }
-.brands-grid { display: flex; flex-wrap: wrap; gap: 10px; }
-.brand-pill { padding: 10px 18px; border: 1px solid #d4d4d8; background: #ffffff; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; transition: all var(--transition); }
+.brands-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.brand-pill {
+  height: 48px; padding: 0 12px; border: 1px solid #e4e4e7; background: #fafafa;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  transition: all var(--transition);
+}
 .brand-pill:hover { border-color: #111111; background: #111111; color: #ffffff; }
 
 /* Services — Clean Flat Retail Utility Strip (No 01/02/03/04 AI cards) */
@@ -560,10 +565,13 @@ a { color: inherit; text-decoration: none; }
   .hero-flat { height: 52vh; min-height: 340px; }
   .hero-flat__cta { bottom: 20px; gap: 8px; }
   .hero-flat__cta .btn { padding: 11px 20px; }
-  .value-strip__grid, .editorial-split, .split-card, .qv-grid, .services__grid, .footer__grid, .pdp-grid, .review-item, .review-form__grid, .checkout-grid { grid-template-columns: 1fr; }
-  .service-card { border-right: none; border-bottom: 1px solid var(--border); padding: 18px 4px; }
-  .service-card:last-child { border-bottom: none; }
-  .brands-grid { gap: 8px; }
+  .value-strip__grid, .editorial-split, .split-card, .qv-grid, .footer__grid, .pdp-grid, .review-item, .review-form__grid, .checkout-grid { grid-template-columns: 1fr; }
+  .editorial-split { gap: 28px; padding-bottom: 40px; }
+  .brands-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .services__grid { grid-template-columns: repeat(2, 1fr); }
+  .service-card { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 16px 12px; }
+  .service-card:nth-child(2n) { border-right: none; }
+  .service-card:nth-child(n+3) { border-bottom: none; }
   .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .product-carousel { grid-auto-columns: calc((100% - 14px) / 2.15); gap: 12px; }
   .carousel-arrow { display: none; }
