@@ -1,0 +1,311 @@
+[
+  {
+    "id": "as-01",
+    "brand": "ASOS DESIGN",
+    "title": "Oversized Double-Breasted Wool Blend Trench Coat in Camel",
+    "category": "coats",
+    "tags": ["women", "coats", "new"],
+    "price": 135,
+    "oldPrice": null,
+    "rating": 4.8,
+    "reviews": 342,
+    "badge": "Trending",
+    "image": "assets/hero-editorial.jpg",
+    "desc": "Relaxed-fit longline trench coat crafted from brushed wool-blend twill with storm flaps and tortoiseshell buttons.",
+    "colors": [
+      { "name": "Camel", "hex": "#C29B6C", "image": "assets/hero-editorial.jpg" },
+      { "name": "Black", "hex": "#18181B", "image": "assets/asos-denim-jacket.jpg" },
+      { "name": "Stone", "hex": "#D6CFC7", "image": "assets/asos-hero-women.jpg" }
+    ],
+    "sizes": ["XS", "S", "M", "L", "XL"]
+  },
+  {
+    "id": "as-02",
+    "brand": "Topshop",
+    "title": "Tailored Single-Breasted Dad Blazer in Charcoal",
+    "category": "blazers",
+    "tags": ["women", "blazers", "new"],
+    "price": 119,
+    "oldPrice": null,
+    "rating": 4.7,
+    "reviews": 218,
+    "badge": "New In",
+    "image": "assets/womens-tailoring.jpg",
+    "desc": "Boxy tailored blazer with lightly padded shoulders, notched lapels, and satin-lined interior.",
+    "colors": [
+      { "name": "Charcoal", "hex": "#3F3F46", "image": "assets/womens-tailoring.jpg" },
+      { "name": "Black", "hex": "#18181B", "image": "assets/asos-denim-jacket.jpg" }
+    ],
+    "sizes": ["US 2", "US 4", "US 6", "US 8", "US 10"]
+  },
+  {
+    "id": "as-03",
+    "brand": "& Other Stories",
+    "title": "Bias-Cut Satin Midi Slip Dress in Noir",
+    "category": "dresses",
+    "tags": ["women", "dresses", "new"],
+    "price": 149,
+    "oldPrice": null,
+    "rating": 4.9,
+    "reviews": 415,
+    "badge": "Selling Fast",
+    "image": "assets/dresses-shoes.jpg",
+    "desc": "Fluid cowl-back satin slip dress with adjustable rouleau straps and clean bias drape.",
+    "colors": [
+      { "name": "Noir", "hex": "#111111", "image": "assets/dresses-shoes.jpg" },
+      { "name": "Champagne", "hex": "#E5D3B3", "image": "assets/asos-tops.jpg" }
+    ],
+    "sizes": ["XS", "S", "M", "L"]
+  },
+  {
+    "id": "as-04",
+    "brand": "ASOS DESIGN",
+    "title": "Chunky Ribbed Fisherman Knit Sweater in Ecru",
+    "category": "knitwear",
+    "tags": ["women", "knitwear", "sale"],
+    "price": 48,
+    "oldPrice": 68,
+    "rating": 4.8,
+    "reviews": 512,
+    "badge": "30% Off",
+    "image": "assets/asos-knitwear.jpg",
+    "desc": "Soft cotton-blend chunky ribbed crewneck knit with dropped shoulders and relaxed fit.",
+    "colors": [
+      { "name": "Ecru", "hex": "#EDE8DF", "image": "assets/asos-knitwear.jpg" },
+      { "name": "Chocolate", "hex": "#4B3621", "image": "assets/asos-tops.jpg" }
+    ],
+    "sizes": ["XS", "S", "M", "L", "XL"]
+  },
+  {
+    "id": "as-05",
+    "brand": "Mango",
+    "title": "Draped Satin Off-Shoulder Top in Chocolate",
+    "category": "tops",
+    "tags": ["women", "tops", "new"],
+    "price": 69.99,
+    "oldPrice": null,
+    "rating": 4.6,
+    "reviews": 164,
+    "badge": "New In",
+    "image": "assets/asos-tops.jpg",
+    "desc": "Asymmetric draped neckline top in liquid-touch recycled satin for desk-to-dinner styling.",
+    "colors": [
+      { "name": "Chocolate", "hex": "#4B3621", "image": "assets/asos-tops.jpg" },
+      { "name": "Ivory", "hex": "#F5F3EE", "image": "assets/asos-knitwear.jpg" }
+    ],
+    "sizes": ["XS", "S", "M", "L"]
+  },
+  {
+    "id": "as-06",
+    "brand": "Pull&Bear",
+    "title": "Oversized Washed Faux-Leather Moto Jacket",
+    "category": "coats",
+    "tags": ["women", "coats", "sale"],
+    "price": 64,
+    "oldPrice": 89.9,
+    "rating": 4.7,
+    "reviews": 289,
+    "badge": "Limited-Time Sale",
+    "image": "assets/asos-denim-jacket.jpg",
+    "desc": "Vintage-washed faux-leather biker jacket with asymmetric zip fastening and belted hem.",
+    "colors": [
+      { "name": "Washed Charcoal", "hex": "#2F3136", "image": "assets/asos-denim-jacket.jpg" },
+      { "name": "Camel", "hex": "#C29B6C", "image": "assets/hero-editorial.jpg" }
+    ],
+    "sizes": ["XS", "S", "M", "L"]
+  },
+  {
+    "id": "as-07",
+    "brand": "Weekday",
+    "title": "Rowe High-Waisted Wide-Leg Jeans in Light Wash",
+    "category": "trousers",
+    "tags": ["women", "trousers"],
+    "price": 75,
+    "oldPrice": null,
+    "rating": 4.8,
+    "reviews": 630,
+    "badge": "Best Seller",
+    "image": "assets/asos-knitwear.jpg",
+    "desc": "100% organic rigid cotton denim with a high-rise waist and full-length wide leg.",
+    "colors": [
+      { "name": "Light Vintage Blue", "hex": "#8FA9C4", "image": "assets/asos-knitwear.jpg" },
+      { "name": "Mid Wash", "hex": "#4E6A85", "image": "assets/asos-denim-jacket.jpg" }
+    ],
+    "sizes": ["24", "26", "28", "30", "32"]
+  },
+  {
+    "id": "as-08",
+    "brand": "ASOS DESIGN",
+    "title": "High-Waisted Pleated Tailored Trousers in Black",
+    "category": "trousers",
+    "tags": ["women", "trousers", "blazers", "sale"],
+    "price": 39.5,
+    "oldPrice": 58,
+    "rating": 4.7,
+    "reviews": 388,
+    "badge": "32% Off",
+    "image": "assets/asos-tops.jpg",
+    "desc": "Fluid tailored trousers featuring double front pleats, side slant pockets, and wide-leg silhouette.",
+    "colors": [
+      { "name": "Black", "hex": "#111111", "image": "assets/asos-tops.jpg" },
+      { "name": "Charcoal", "hex": "#3F3F46", "image": "assets/womens-tailoring.jpg" }
+    ],
+    "sizes": ["US 2", "US 4", "US 6", "US 8", "US 10"]
+  },
+  {
+    "id": "as-09",
+    "brand": "Stradivarius",
+    "title": "Straight-Leg Vintage Wash Denim Jeans",
+    "category": "trousers",
+    "tags": ["women", "trousers", "new"],
+    "price": 55.9,
+    "oldPrice": null,
+    "rating": 4.6,
+    "reviews": 195,
+    "badge": "New In",
+    "image": "assets/asos-denim-jacket.jpg",
+    "desc": "Classic 5-pocket straight-leg jeans in authentic mid-blue cotton denim.",
+    "colors": [
+      { "name": "Vintage Blue", "hex": "#5C7B99", "image": "assets/asos-denim-jacket.jpg" },
+      { "name": "Light Wash", "hex": "#8FA9C4", "image": "assets/asos-knitwear.jpg" }
+    ],
+    "sizes": ["24", "26", "28", "30", "32"]
+  },
+  {
+    "id": "as-10",
+    "brand": "Miss Selfridge",
+    "title": "Satin Cowl-Neck Midi Occasion Dress in Black",
+    "category": "dresses",
+    "tags": ["women", "dresses", "sale"],
+    "price": 59,
+    "oldPrice": 85,
+    "rating": 4.8,
+    "reviews": 247,
+    "badge": "30% Off",
+    "image": "assets/dresses-shoes.jpg",
+    "desc": "Sleek satin midi dress with subtle cowl neckline and side slit for evening occasions.",
+    "colors": [
+      { "name": "Black", "hex": "#111111", "image": "assets/dresses-shoes.jpg" },
+      { "name": "Champagne", "hex": "#E5D3B3", "image": "assets/asos-tops.jpg" }
+    ],
+    "sizes": ["US 2", "US 4", "US 6", "US 8", "US 10"]
+  },
+  {
+    "id": "as-11",
+    "brand": "ASOS EDITION",
+    "title": "Structured Satin-Lapel Tuxedo Blazer in Slate",
+    "category": "blazers",
+    "tags": ["women", "blazers"],
+    "price": 165,
+    "oldPrice": null,
+    "rating": 4.9,
+    "reviews": 112,
+    "badge": "Top Rated",
+    "image": "assets/womens-tailoring.jpg",
+    "desc": "Elevated tailored blazer with sleek single-button closure and crisp structured shoulders.",
+    "colors": [
+      { "name": "Slate", "hex": "#3F3F46", "image": "assets/womens-tailoring.jpg" },
+      { "name": "Black", "hex": "#18181B", "image": "assets/asos-denim-jacket.jpg" }
+    ],
+    "sizes": ["US 2", "US 4", "US 6", "US 8"]
+  },
+  {
+    "id": "as-12",
+    "brand": "Vero Moda",
+    "title": "Ribbed Crewneck Layering Knit Top in Cream",
+    "category": "tops",
+    "tags": ["women", "tops", "knitwear"],
+    "price": 42,
+    "oldPrice": null,
+    "rating": 4.7,
+    "reviews": 176,
+    "badge": "Trending",
+    "image": "assets/asos-knitwear.jpg",
+    "desc": "Soft fine-rib knit top designed for effortless everyday layering under blazers and coats.",
+    "colors": [
+      { "name": "Cream", "hex": "#F5F2EB", "image": "assets/asos-knitwear.jpg" },
+      { "name": "Chocolate", "hex": "#4B3621", "image": "assets/asos-tops.jpg" }
+    ],
+    "sizes": ["XS", "S", "M", "L"]
+  },
+  {
+    "id": "as-13",
+    "brand": "Brunello Cucinelli",
+    "title": "Men's Grade-A Cashmere Crewneck Sweater",
+    "category": "knitwear",
+    "tags": ["men", "knitwear", "new"],
+    "price": 245,
+    "oldPrice": null,
+    "rating": 4.9,
+    "reviews": 189,
+    "badge": "New In",
+    "image": "assets/mens-cashmere.jpg",
+    "desc": "12-gauge Mongolian cashmere crewneck sweater with fine ribbed collar and cuffs for effortless smart-casual layering.",
+    "colors": [
+      { "name": "Heather Camel", "hex": "#B89778", "image": "assets/mens-cashmere.jpg" },
+      { "name": "Olive", "hex": "#556B2F", "image": "assets/mens-polo.jpg" },
+      { "name": "Charcoal", "hex": "#36363A", "image": "assets/mens-overshirt.jpg" }
+    ],
+    "sizes": ["S", "M", "L", "XL"]
+  },
+  {
+    "id": "as-14",
+    "brand": "ASOS DESIGN",
+    "title": "Men's Relaxed Wool-Blend Overshirt Jacket",
+    "category": "coats",
+    "tags": ["men", "coats", "new"],
+    "price": 98,
+    "oldPrice": null,
+    "rating": 4.8,
+    "reviews": 274,
+    "badge": "Trending",
+    "image": "assets/mens-overshirt.jpg",
+    "desc": "Heavyweight brushed wool-blend overshirt with dropped shoulders, chest patch pockets, and horn buttons.",
+    "colors": [
+      { "name": "Charcoal", "hex": "#36363A", "image": "assets/mens-overshirt.jpg" },
+      { "name": "Olive", "hex": "#556B2F", "image": "assets/mens-polo.jpg" },
+      { "name": "Camel", "hex": "#B89778", "image": "assets/mens-cashmere.jpg" }
+    ],
+    "sizes": ["S", "M", "L", "XL"]
+  },
+  {
+    "id": "as-15",
+    "brand": "Reiss",
+    "title": "Men's Merino Knit Short-Sleeve Polo in Olive",
+    "category": "tops",
+    "tags": ["men", "tops", "knitwear", "sale"],
+    "price": 78,
+    "oldPrice": 115,
+    "rating": 4.8,
+    "reviews": 152,
+    "badge": "32% Off",
+    "image": "assets/mens-polo.jpg",
+    "desc": "Breathable extra-fine merino knit polo with open Johnny collar and relaxed tailored drape.",
+    "colors": [
+      { "name": "Olive", "hex": "#556B2F", "image": "assets/mens-polo.jpg" },
+      { "name": "Heather Camel", "hex": "#B89778", "image": "assets/mens-cashmere.jpg" },
+      { "name": "Charcoal", "hex": "#36363A", "image": "assets/mens-overshirt.jpg" }
+    ],
+    "sizes": ["S", "M", "L", "XL"]
+  },
+  {
+    "id": "as-16",
+    "brand": "Topman",
+    "title": "Men's Pleated Wide-Leg Tailored Chinos",
+    "category": "trousers",
+    "tags": ["men", "trousers", "sale"],
+    "price": 54,
+    "oldPrice": 78,
+    "rating": 4.7,
+    "reviews": 208,
+    "badge": "30% Off",
+    "image": "assets/mens-polo.jpg",
+    "desc": "Double-pleated cotton-twill chinos with relaxed tapered leg and concealed hook-and-bar waist.",
+    "colors": [
+      { "name": "Stone", "hex": "#D8D2C5", "image": "assets/mens-polo.jpg" },
+      { "name": "Black", "hex": "#18181B", "image": "assets/mens-overshirt.jpg" },
+      { "name": "Navy", "hex": "#1E293B", "image": "assets/mens-cashmere.jpg" }
+    ],
+    "sizes": ["30", "32", "34", "36"]
+  }
+]
